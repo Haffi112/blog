@@ -32,6 +32,7 @@ jobs:
 
       # Publishers refuse automated visitors, so a DOI is looked up in doi.org's
       # own registry instead of followed: 200 if it exists, 404 if it does not.
+      # The same goes for ORCID, whose website turns bots away.
       - name: Check links
         uses: lycheeverse/lychee-action@v2
         with:
@@ -41,6 +42,7 @@ jobs:
             --max-concurrency 8
             --max-retries 3
             --timeout 30
+            --remap 'https://orcid.org/(.*) https://pub.orcid.org/v3.0/$1'
             --remap 'https://doi.org/(10\..*) https://doi.org/api/handles/$1'
             --root-dir ${{ github.workspace }}/dist
             './dist/**/*.html'
