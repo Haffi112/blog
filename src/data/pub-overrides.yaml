@@ -22,6 +22,8 @@ einarsson2014high:
     netum heilabarkar, sem sýnir hvernig strjál kóðun víkkar út hið
     klassíska rýmdarmark Hopfield-neta. Birt í Frontiers in Computational
     Neuroscience.
+  links:
+    doi: https://doi.org/10.3389/fncom.2014.00140
 
 einarsson2017model:
   theme: comp-neuro
@@ -33,6 +35,8 @@ einarsson2017model:
     Setur fram líkan af hraðri stöðlun á seinkun taugaboða samkvæmt
     lögmáli Hebbs, þar sem tímaháð taugamótamýkt jafnar seinkunina hratt
     innan hóps taugafrumna. Frontiers in Computational Neuroscience.
+  links:
+    doi: https://doi.org/10.3389/fncom.2017.00033
 
 weissenberger2017long:
   theme: comp-neuro
@@ -46,6 +50,8 @@ weissenberger2017long:
     tímaháðri taugamótamýkt (STDP) sem stýrist af virkni
     taugafrumuþýðisins, og skýrir þannig hvernig stöðug framsetning runa
     getur orðið til. International Journal of Neural Systems.
+  links:
+    doi: https://doi.org/10.1142/s0129065717500447
 
 einarsson2017fast:
   theme: comp-neuro
@@ -60,6 +66,8 @@ einarsson2017fast:
     keðjur af gerðinni „synfire chain“ og aðrar starfrænar formgerðir geta
     skipulagst hratt af sjálfu sér út frá taugaboðavirkni og staðbundnum
     mýktarreglum.
+  links:
+    doi: https://doi.org/10.3929/ethz-b-000207680
 
 matheus2018hippocampal:
   theme: comp-neuro
@@ -71,6 +79,8 @@ matheus2018hippocampal:
     Setur fram líkan af drekanum (hippocampus) sem skýrir hvernig
     tímalengdir í hegðun lærast og hvernig rúm- og tímaháðar minnisrunur
     eru endurspilaðar hratt í báðar áttir. Frontiers in Neuroscience.
+  links:
+    doi: https://doi.org/10.3389/fnins.2018.00961
 
 einarsson2018linear:
   theme: discrete-math
@@ -83,6 +93,8 @@ einarsson2018linear:
     (linear hidden subset problem), þar sem stökkbreytingatíðnin fylgir
     ýmist fyrirfram gefinni áætlun eða aðlagast jafnóðum. Ráðstefnurit
     GECCO 2018.
+  links:
+    doi: https://doi.org/10.1145/3205455.3205519
 
 weissenberger2018origin:
   theme: comp-neuro
@@ -94,6 +106,8 @@ weissenberger2018origin:
     Kannar uppruna lognormal-dreifðrar samstillingar í tauganeti
     CA1-svæðisins og tengir halaþungar dreifingar boðtíðni við formgerð
     endurkvæmra tenginga í netinu. Tímaritið Hippocampus.
+  links:
+    doi: https://doi.org/10.1002/hipo.23004
 
 einarsson2019bootstrap:
   theme: discrete-math
@@ -129,6 +143,8 @@ lengler2016connectivity:
     Ákvarðar samhengisþröskulda fyrir stærðartakmarkaðar reglur
     (bounded-size rules) í slembinetaferlum og er framlag til kenninga um
     leggjavalsferli af Achlioptas-gerð. Annals of Applied Probability.
+  links:
+    doi: https://doi.org/10.1214/16-aap1174
 
 # === Icelandic and Faroese NLP / language models ===
 
@@ -155,6 +171,8 @@ snaebjarnarson2022nqii:
     NQiI v1.1: uppfærð útgáfa íslenska Natural Questions-gagnasafnsins
     fyrir spurningasvörun, með viðbótarmerkingum. Dreift af Háskóla
     Íslands.
+  links:
+    dataset: https://hdl.handle.net/20.500.12537/188
 
 snaebjarnarson2022icelandic:
   theme: nlp-is
@@ -166,6 +184,8 @@ snaebjarnarson2022icelandic:
     Icelandic WinoGrande v1.0: íslensk aðlögun á WinoGrande-prófsafninu
     fyrir ályktanir byggðar á almennri skynsemi, ætluð til að meta íslensk
     mállíkön. Gefið út af Miðeind ehf.
+  links:
+    dataset: https://hdl.handle.net/20.500.12537/170
 
 snaebjarnarson2022warm:
   theme: nlp-is
@@ -201,6 +221,8 @@ fridhriksdottir2022mim:
     MIM-GOLD-EL (útgáfa 22.01) er íslensk málheild fyrir tengingu
     nafnaeininga, byggð á nafnaeiningamerkingum MIM-GOLD-safnsins. Háskóli
     Íslands.
+  links:
+    dataset: https://hdl.handle.net/20.500.12537/168
 
 snaebjarnarson2022cross:
   theme: nlp-is
@@ -214,17 +236,9 @@ snaebjarnarson2022cross:
     spurningasvörun á opnu sviði á íslensku og sýnir að aðlaga má ensk
     leitar- og svörunarkerfi með takmörkuðum íslenskum þjálfunargögnum.
     Workshop on Multilingual Information Access (MIA).
-
-fridhriksdottir2022fridhriksdottir:
-  theme: nlp-is
-  summary: |
-    Master's-style write-up of "Bootstrapping Icelandic Knowledge Graph
-    Data" (University of Amsterdam), a precursor to the ESSLLI
-    proceedings paper of the same title.
-  summary_is: |
-    Ritgerð á meistarastigi, „Bootstrapping Icelandic Knowledge Graph
-    Data“ (Amsterdamháskóli), og undanfari samnefndrar greinar í
-    ráðstefnuriti ESSLLI.
+  links:
+    doi: https://doi.org/10.18653/v1/2022.mia-1.4
+    pdf: https://aclanthology.org/2022.mia-1.4/
 
 fridhriksdottir2022fictionary:
   theme: nlp-is
@@ -236,6 +250,8 @@ fridhriksdottir2022fictionary:
     Leggur til orðabókarleiki á borð við fictionary sem ódýra leið til að
     safna málföngum frá almenningi, með tilraunum á íslensku. Workshop on
     Novel Incentives in Data Collection á LREC 2022.
+  links:
+    pdf: https://aclanthology.org/2022.nidcp-1.5/
 
 steinunn2022building:
   theme: nlp-is
@@ -248,6 +264,8 @@ steinunn2022building:
     fjallar ítarlega um mörkunarleiðbeiningar og samræmi milli markara.
     Vinnustofan Dataset Creation for Lower-Resourced Languages á LREC
     2022.
+  links:
+    pdf: https://aclanthology.org/2022.dclrl-1.4/
 
 sigurdhardottir2023otolith:
   theme: cv-nat
@@ -288,6 +306,8 @@ davidhsson2023efficient:
     reiknikostnað við keyrslu í tækinu sjálfu, og sýnt að smá endurkvæm
     líkön ná nánast sömu nákvæmni og sérfræðingar án sérhæfðs vélbúnaðar.
     Birt í Animals (MDPI, 2023).
+  links:
+    doi: https://doi.org/10.3390/ani13010183
 
 hamedpour2023analyzing:
   theme: cv-nat
@@ -299,6 +319,8 @@ hamedpour2023analyzing:
     Ráðstefnuágrip (EGU General Assembly 2023) sem greinir hvaða áhrif
     lengd jarðvegshlýnunar hefur á graslendi á norðurslóðum, með
     háupplausnar fjölrófsmyndum frá ForHot-tilraunasvæðinu á Íslandi.
+  links:
+    doi: https://doi.org/10.5194/egusphere-egu23-4408
 
 sverrisson2023abstractive:
   theme: nlp-is
@@ -311,6 +333,8 @@ sverrisson2023abstractive:
     summarization), þar sem könnuð er fínstilling fjöltyngdra
     runu-til-runu-líkana á nýrri íslenskri málheild fréttasamantekta.
     NoDaLiDa 2023.
+  links:
+    pdf: https://aclanthology.org/2023.nodalida-1.3/
 
 fridhriksdottir2023effect:
   theme: nlp-is
@@ -322,6 +346,8 @@ fridhriksdottir2023effect:
     Kannar hvernig ólík kóðun inntaks hefur áhrif á greiningu
     venslaþrennda, með tilraunum þar sem framsetning sem flatur texti er
     borin saman við framsetningu sem tekur mið af formgerð. NoDaLiDa 2023.
+  links:
+    pdf: https://aclanthology.org/2023.nodalida-1.50/
 
 skarphedinsson2023gameqa:
   theme: nlp-is
@@ -333,6 +359,9 @@ skarphedinsson2023gameqa:
     Kynning á GameQA, farsímaforriti með leikjaívafi til að safna gögnum
     fyrir spurningasvörun á mörgum efnissviðum frá almennum þátttakendum.
     EACL 2023 System Demonstrations.
+  links:
+    doi: https://doi.org/10.18653/v1/2023.eacl-demo.18
+    pdf: https://aclanthology.org/2023.eacl-demo.18/
 
 skarphedhinsson2022reykjavik:
   theme: nlp-is
@@ -345,6 +374,8 @@ skarphedhinsson2022reykjavik:
     Reykjavík fyrir íslensku (Reykjavik University Question-Answering
     Dataset). Þetta er lesskilningsgagnasafn í anda SQuAD sem safnað var
     með GameQA-farsímaforritinu.
+  links:
+    dataset: https://hdl.handle.net/20.500.12537/310
 
 agnarsson2023epidemiology:
   theme: clinical-ai
@@ -358,6 +389,8 @@ agnarsson2023epidemiology:
     innlagna vegna bráðrar hjartabilunar á Íslandi, þar sem dreifing
     svipgerða og áhrif þeirra á horfur eru skoðuð út frá gögnum úr
     landsskrá.
+  links:
+    doi: https://doi.org/10.1093/eurheartj/ehad655.862
 
 einarsson2024application:
   theme: nlp-is
@@ -394,6 +427,8 @@ eggertsson2023effective:
     gögn, með íslensku sem dæmi, og ber saman aðferðir sem byggja á
     upplýsingaheimt og aðferðir sem byggja á kóðurum. IEEE/WIC WI-IAT
     2023.
+  links:
+    doi: https://doi.org/10.1109/wi-iat59888.2023.00051
 
 thorolfsdottir2024variants:
   theme: genetics
@@ -404,6 +439,8 @@ thorolfsdottir2024variants:
     Víðtæk erfðamengisleit (GWAS) í anda deCODE sem tengir breytileika í
     genasæti interleukín 1 við áhættu á gollurshússbólgu. JAMA Cardiology
     2024.
+  links:
+    doi: https://doi.org/10.1001/jamacardio.2023.4820
 
 arnardottir2024icelandic:
   theme: nlp-is
@@ -415,6 +452,8 @@ arnardottir2024icelandic:
     Aðlagar GPT-SW3-fjölskyldu skapandi mállíkana að stafsetningar- og
     málfarsleiðréttingu á íslensku og lýsir m.a. smíði gagnasafns og
     verklagi við fínstillingu. Gefið út af Miðeind ehf.
+  links:
+    code: https://hdl.handle.net/20.500.12537/326
 
 fridhriksdottir2024gendered:
   theme: nlp-is
@@ -448,6 +487,8 @@ debess2024good:
     Metur GPT-4 til lyndisgreiningar á færeysku á opinni fréttamálheild,
     ber saman ólíkar aðferðir við fyrirmælagerð og ber niðurstöðurnar
     saman við mat manna. LREC-COLING 2024.
+  links:
+    pdf: https://aclanthology.org/2024.lrec-main.690/
 
 arnardottir2024beyond:
   theme: nlp-is
@@ -459,6 +500,8 @@ arnardottir2024beyond:
     Setur fram samhengisbundna matsaðferð fyrir nýleg leiðréttingarkerfi
     fyrir stafsetningu og málfar, sem nær lengra en fastir villuflokkar,
     og beitir henni á íslensk kerfi. SIGUL-vinnustofan á LREC-COLING 2024.
+  links:
+    pdf: https://aclanthology.org/2024.sigul-1.6/
 
 fridhriksdottir2024ice:
   theme: nlp-is
@@ -472,6 +515,8 @@ fridhriksdottir2024ice:
     eru með tilliti til lyndis, tilfinninga, eitraðrar orðræðu, kaldhæðni,
     hatursorðræðu, samúðar og skyldra þátta. Workshop on Threat,
     Aggression & Cyberbullying á LREC-COLING 2024.
+  links:
+    pdf: https://aclanthology.org/2024.trac-1.9/
 
 hauksson2024applications:
   theme: clinical-ai
@@ -505,6 +550,8 @@ ingimarsdottir2024icelandic:
     Lýsir íslensku hjartabilunarskránni sem verkfæri á landsvísu til að
     meta meðferð hjartabilunar og fylgjast með meðferðarinngripum. ESC
     Heart Failure.
+  links:
+    doi: https://doi.org/10.1002/ehf2.15012
 
 saldarriaga2024diagnostic:
   theme: clinical-ai
@@ -518,6 +565,8 @@ saldarriaga2024diagnostic:
     hjartabilun með varðveitt útfallsbrot (HFpEF), með gögnum úr íslensku
     hjartabilunarskránni sem framlagi Íslands. Current Problems in
     Cardiology.
+  links:
+    doi: https://doi.org/10.1016/j.cpcardiol.2024.102799
 
 saldarriaga2024diagnosticabstract:
   theme: clinical-ai
@@ -538,6 +587,8 @@ guidetti2025differences:
     Alþjóðleg samstarfskönnun á mun á meðferð HFpEF eftir meðferðaraðilum,
     með gögnum úr íslensku hjartabilunarskránni sem framlagi Íslands.
     European Journal of Heart Failure.
+  links:
+    doi: https://doi.org/10.1002/ejhf.3416
 
 sigurdhardottir2024sequence:
   theme: cv-nat
@@ -548,6 +599,8 @@ sigurdhardottir2024sequence:
   summary_is: |
     Ferli byggt á fjölrófsmyndgreiningu til runuhlutunar á sníkjuþráðormum
     í þorskflökum, ætlað til gæðaeftirlits í iðnaði. Foods (MDPI).
+  links:
+    doi: https://doi.org/10.3390/foods13182952
 
 simonsen2024human:
   theme: nlp-is
@@ -558,6 +611,8 @@ simonsen2024human:
   summary_is: |
     Mannmiðuð greining á þýðingum GPT-4 milli færeysku og ensku, þar sem
     móðurmálshafar meta frétta- og bloggtexta. EAMT 2024.
+  links:
+    pdf: https://aclanthology.org/2024.eamt-1.7/
 
 ingimarsdottir2025diagnostic:
   theme: clinical-ai
@@ -569,6 +624,8 @@ ingimarsdottir2025diagnostic:
     Tímaritsútgáfa alþjóðlegu könnunarinnar á meðferðarvenjum við HFpEF,
     þar sem íslenska hjartabilunarskráin er meðal gagnaframlaga einstakra
     landa. ESC Heart Failure.
+  links:
+    doi: https://doi.org/10.1002/ehf2.15084
 
 einarsson2024icelandic:
   theme: nlp-is
@@ -580,6 +637,8 @@ einarsson2024icelandic:
     Útgáfa íslensku lyndismálheildarinnar „Hotter and Colder“, sem
     samanstendur af íslenskum bloggathugasemdum merktum með blæbrigðaríku
     lyndi og skyldum þáttum. Dreift af Háskóla Íslands.
+  links:
+    dataset: https://hdl.handle.net/20.500.12537/352
 
 einarsson2024sequence:
   theme: genetics
@@ -611,6 +670,8 @@ kristjansdottir2024improving:
     Bætir liðgerðarþáttun (phrase-structure parsing) fyrir íslensku með
     tauganetsarkitektúrum og auknum þjálfunargögnum. Tækniskýrsla /
     forprent frá Háskóla Íslands.
+  links:
+    pdf: https://hdl.handle.net/20.500.11815/6195
 
 gunnthorsdottir2025factors:
   theme: clinical-ai
@@ -622,6 +683,8 @@ gunnthorsdottir2025factors:
     Spurningakönnun um þá þætti sem heilbrigðisstarfsfólk í
     hjartalækningum telur hafa áhrif á lyfjaheldni sjúklinga með
     hjartabilun. Clinical Pharmacology & Therapeutics.
+  links:
+    doi: https://doi.org/10.1002/cpt.3526
 
 bergmann2025unravelling:
   theme: clinical-ai
@@ -634,6 +697,8 @@ bergmann2025unravelling:
     Faraldsfræðileg rannsókn á landsvísu á ATTR-mýlildi í hjarta á
     Íslandi, þar sem íslenska hjartabilunarskráin er nýtt til að meta
     algengi og lýsa sjúklingahópnum. Tímaritið Cardiology (Karger).
+  links:
+    doi: https://doi.org/10.1159/000543750
 
 simonsen2025foqa:
   theme: nlp-is
@@ -669,6 +734,8 @@ fridhriksdottir2025hotter:
     Fylgigrein með íslenska lyndisgagnasafninu Hotter and Colder, sem
     lýsir aðferðafræðinni við merkingu lyndis, tilfinninga og hlutdrægni í
     íslenskum bloggathugasemdum. NoDaLiDa / Baltic-HLT 2025.
+  links:
+    pdf: https://aclanthology.org/2025.nodalida-1.18/
 
 hauksdottir2024real:
   theme: clinical-ai
@@ -724,6 +791,8 @@ hrolfsdottir2025multispectral:
     eiginleika, andoxunarvirkni og skynræna eiginleika brúnþörunganna
     Alaria esculenta (marinkjarna) og Saccharina latissima (beltisþara).
     Algal Research.
+  links:
+    doi: https://doi.org/10.1016/j.algal.2025.104009
 
 einarsson2025proceedings:
   theme: nlp-is
@@ -735,6 +804,8 @@ einarsson2025proceedings:
     Ritstýrt ráðstefnurit vinnustofunnar 1st Workshop on Nordic-Baltic
     Responsible Evaluation and Alignment of Language Models (NB-REAL
     2025), sem haldin var samhliða NoDaLiDa/Baltic-HLT 2025.
+  links:
+    pdf: https://aclanthology.org/2025.nbreal-1/
 
 scalvini2025rethinking:
   theme: nlp-is
@@ -747,6 +818,8 @@ scalvini2025rethinking:
     vélþýðingu (NMT) standist enn furðuvel samanburð við stór mállíkön í
     þýðingum á tungumálum með lítil gögn, með tilraunum á færeysku.
     NoDaLiDa / Baltic-HLT 2025.
+  links:
+    pdf: https://aclanthology.org/2025.nodalida-1.62/
 
 arnardottir2025wikiqa:
   theme: nlp-is
@@ -758,6 +831,8 @@ arnardottir2025wikiqa:
     Kynnir WikiQA-IS, prófsafn sem smíðað var með aðstoð stórra mállíkana
     til að meta þekkingu mállíkana á íslenskri menningu, ásamt sjálfvirku
     matsferli. RESOURCEFUL 2025.
+  links:
+    pdf: https://aclanthology.org/2025.resourceful-1.13/
 
 scalvini2025prompt:
   theme: nlp-is
@@ -770,6 +845,8 @@ scalvini2025prompt:
     Sýnir að fyrirmælagerð skilar mælanlegum framförum í vélþýðingu á
     færeysku en að sjálfvirkir mælikvarðar nái ekki að fanga þær; mat
     manna er nauðsynlegt. NoDaLiDa / Baltic-HLT 2025.
+  links:
+    pdf: https://aclanthology.org/2025.nodalida-1.63/
 
 sigurdhardottir2025multispectral:
   theme: cv-nat
@@ -781,6 +858,8 @@ sigurdhardottir2025multispectral:
     Aðferð byggð á fjölrófsmyndgreiningu til að spá fyrir um ferskleika
     heils þorsks, sannreynd með skynmati og efna- og örverufræðilegum
     viðmiðunargreiningum. Applied Food Research.
+  links:
+    doi: https://doi.org/10.1016/j.afres.2025.101130
 
 einarsson2022bootstrapping:
   theme: nlp-is
@@ -901,6 +980,8 @@ gudjonsson2025survival:
     Ráðstefnuágrip (fylgirit European Heart Journal) sem skoðar áhrif
     amíódarónmeðferðar á lifun sjúklinga með hjartabilun, með gögnum úr
     íslensku hjartabilunarskránni.
+  links:
+    doi: https://doi.org/10.1093/eurheartj/ehaf784.1285
 
 einarsson2025variant:
   theme: genetics
@@ -912,6 +993,8 @@ einarsson2025variant:
     Rannsókn undir forystu deCODE sem tengir breytileika í genasæti
     bragðviðtaka við breytingar á notkun lyfja við svefnleysi. Biological
     Psychiatry Global Open Science.
+  links:
+    doi: https://doi.org/10.1016/j.bpsgos.2025.100652
 
 schram2025teachers:
   theme: nlp-is
@@ -923,6 +1006,8 @@ schram2025teachers:
     Spurningakönnun um viðhorf kennara og mat þeirra á gagnsemi
     gervigreindar í háskólastarfi, þar sem spurt er hvernig háskólar eigi
     að bregðast við breyttu landslagi menntunar. Ráðstefnurit ICERI 2025.
+  links:
+    doi: https://doi.org/10.21125/iceri.2025.1314
 
 schram2025askoranir:
   theme: nlp-is
@@ -945,6 +1030,8 @@ ingimarsdottir2026impact:
     Alþjóðleg könnun á því hvernig tekjustig landa hefur áhrif á
     meðferðarvenjur við HFpEF, þar sem íslenska hjartabilunarskráin er ein
     af gagnalindum einstakra landa. ESC Heart Failure.
+  links:
+    doi: https://doi.org/10.1093/eschf/xvag031
 
 myhre2026enhancing:
   theme: clinical-ai
@@ -957,6 +1044,8 @@ myhre2026enhancing:
     einstakra landa geta stuðlað að meðferð samkvæmt klínískum
     leiðbeiningum, með framlagi frá íslensku hjartabilunarskránni.
     European Journal of Heart Failure.
+  links:
+    doi: https://doi.org/10.1093/ejhf/xuag060
 
 # === New 2026 publications (from Google Scholar export) ===
 # DOIs and landing pages come from the LREC 2026 proceedings site
@@ -1056,6 +1145,8 @@ olafsdottir2026understanding:
     leiðbeiningum er ekki ávísað við bráða hjartabilun samfara langt
     gengnum nýrnasjúkdómi, með gögnum úr íslensku hjartabilunarskránni.
     European Journal of Heart Failure.
+  links:
+    doi: https://doi.org/10.1093/ejhf/xuag193.871
 
 einarsson2026validating:
   theme: nlp-is
@@ -1073,6 +1164,8 @@ einarsson2026validating:
     þurftu eftir sem áður yfirlestur sérfræðinga. CELDA 2026, verðlaun
     fyrir bestu grein ráðstefnunnar.
   notes: Best paper award, CELDA 2026
+  links:
+    doi: https://doi.org/10.33965/celda2026_202607l033
 
 rutsdottir2026grading:
   theme: nlp-is
@@ -1086,6 +1179,8 @@ rutsdottir2026grading:
     matskvarða á skrifleg prófsvör af nægri samkvæmni til að styðja við
     yfirferð kennara. Einkunnir líkananna fylgdu vel einkunnum kennara sem
     notuðu matskvarðann, en líkönin gáfu lægstu einkunnirnar. CELDA 2026.
+  links:
+    doi: https://doi.org/10.33965/celda2026_202607l034
 
 einarsson2026bloom:
   theme: nlp-is
@@ -1099,6 +1194,8 @@ einarsson2026bloom:
     prófspurningum við mat manna, sérstakt „kalt“ mat líkans og
     frammistöðu nemenda. Merkin sem líkanið gefur sjálft lýsa beiðninni
     fremur en spurningunni. CELDA 2026.
+  links:
+    doi: https://doi.org/10.33965/celda2026_202607l035
 
 einarsson2026beyond:
   theme: nlp-is
