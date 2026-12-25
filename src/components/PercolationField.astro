@@ -45,6 +45,13 @@
  * nothing else has to know. Without the prop (the 404 page) the readout
  * shows from `lg` as before.
  *
+ * Seasons: the field keeps Reykjavík time. Few hours of daylight make it
+ * sparse and slow, many make it crowded and quick, and a slider in the
+ * panel moves it through the year. Reach and speeds grow as the nodes thin
+ * out, so the number of neighbours, and with it the threshold behaviour,
+ * stays the same; the tempo scales the whole model's clock for the same
+ * reason. Day lengths are computed at build time (src/lib/daylight.ts).
+ *
  * Performance / accessibility contract:
  *  - no dependencies; the whole thing is this inline script
  *  - devicePixelRatio-aware, capped at 2; trails and fuses are batched into
@@ -65,6 +72,7 @@
  * languages; the decimal separator travels the same way.
  */
 import { localizePath, useTranslations, type Lang } from '~/i18n/utils';
+import { daylightYear } from '~/lib/daylight';
 
 interface Props {
   lang?: Lang;
@@ -83,6 +91,9 @@ const termLang = lang === 'en' ? undefined : 'en';
   data-msg-idle={t.perc.msgIdle}
   data-msg-perc={t.perc.msgPercolated}
   data-msg-of={t.perc.firingOf}
+  data-msg-day={t.perc.dayOf}
+  data-months={t.perc.months.join(',')}
+  data-daylight={daylightYear().join(',')}
   data-expandable={expandable ? '' : undefined}
 >
   <canvas data-perc-canvas class="w-full h-full block" aria-hidden="true"></canvas>
@@ -104,7 +115,7 @@ const termLang = lang === 'en' ? undefined : 'en';
   <div
     data-perc-hud
     hidden
-    class="perc-hud absolute z-10 right-6 bottom-7 w-[15.5rem] pointer-events-none"
+    class:list={['perc-hud absolute z-10 bottom-7 w-[15.5rem] pointer-events-none', expandable ? 'left-6' : 'right-6']}
     aria-hidden="true"
   >
     <div class="flex items-baseline justify-between">
@@ -211,7 +222,18 @@ const termLang = lang === 'en' ? undefined : 'en';
         </button>
       </div>
 
-      <div class="mt-4 pt-4 border-t border-ink/10 flex flex-wrap gap-2">
+      <div class="mt-4 pt-4 border-t border-ink/10">
+        <p class="font-prose text-[0.96875rem] leading-[1.5] text-ink-muted">{t.perc.season}</p>
+        <label class="mt-2 block font-mono text-[0.6875rem] text-ink-muted">
+          <span class="flex items-baseline justify-between gap-3">
+            <span>{t.perc.daylight}</span>
+            <output data-perc-day-text class="text-ink whitespace-nowrap tabular-nums"></output>
+          </span>
+          <input type="range" data-perc-day min="0" max="364" value="0" class="perc-range" />
+        </label>
+      </div>
+
+      <div class="mt-2 flex flex-wrap gap-2">
         <button type="button" data-perc-action="ignite" class="btn-editorial btn-editorial--solid px-3 py-2 text-[0.71875rem]">{t.perc.ignite}</button>
         <button type="button" data-perc-action="reset" class="btn-editorial px-3 py-2 text-[0.71875rem]">{t.perc.newGraph}</button>
       </div>
@@ -223,6 +245,9 @@ const termLang = lang === 'en' ? undefined : 'en';
   /* Kept out of the class list because the shadow colour is a color-mix()
      whose commas Tailwind's arbitrary-value parser would split on. */
   .perc-panel {
+    max-height: calc(100dvh - 5rem);
+    overflow-y: auto;
+    overscroll-behavior: contain;
     box-shadow: 0 14px 34px color-mix(in oklch, var(--color-ink) 14%, transparent);
   }
 
@@ -274,6 +299,14 @@ const termLang = lang === 'en' ? undefined : 'en';
     border-color: var(--color-ink);
     color: var(--color-bg);
     position: relative;
+  }
+  .perc-range {
+    display: block;
+    width: 100%;
+    height: 1.75rem;
+    margin: 0;
+    accent-color: var(--color-accent-primary);
+    cursor: pointer;
   }
   .perc-dot {
     width: 0.375rem;
@@ -435,6 +468,45 @@ const termLang = lang === 'en' ? undefined : 'en';
     const PERC = 0.5;        // cascade share that counts as percolation
     const SPARK_N = 200;     // readout history: 200 samples × 0.1 s
 
+    /* ---- Season ----------------------------------------------------------
+       `season` runs from SEASON_MIN on the shortest day to SEASON_MAX on the
+       longest and is close to 1 at the equinoxes. It multiplies the number
+       of nodes and the tempo; `reach` keeps the neighbour count unchanged. */
+    const SEASON_MIN = 0.55, SEASON_MAX = 1.35;
+    const DAYLIGHT = (root.dataset.daylight || '').split(',').map(Number);
+    const MONTHS = (root.dataset.months || '').split(',');
+    const MONTH_DAYS = [31, 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31];
+    const shortest = Math.min(...DAYLIGHT), longest = Math.max(...DAYLIGHT);
+    let season = 1, reach = 1;
+
+    /* Iceland keeps UTC all year, so the UTC date is Reykjavík's date. */
+    const today = () => {
+      const now = new Date();
+      const m = now.getUTCMonth();
+      const before = MONTH_DAYS.slice(0, m).reduce((a, b) => a + b, 0);
+      return before + Math.min(now.getUTCDate(), MONTH_DAYS[m]) - 1;
+    };
+    const dayText = (day) => {
+      let m = 0, d = day;
+      while (d >= MONTH_DAYS[m]) d -= MONTH_DAYS[m++];
+      const min = DAYLIGHT[day];
+      return fill(L.msgDay || '{d} {m}: {h} h {n} min', {
+        d: d + 1, m: MONTHS[m], h: Math.floor(min / 60), n: min % 60
+      });
+    };
+    const nodeCount = () => Math.round(Math.max(18, ((W * H) / 11000) * DENSITY) * season);
+    const setDay = (day) => {
+      const light = (DAYLIGHT[day] - shortest) / (longest - shortest);
+      season = SEASON_MIN + (SEASON_MAX - SEASON_MIN) * light;
+      reach = 1 / Math.sqrt(season);
+      if (!nodes.length) return;
+      const n = nodeCount();
+      nodes.length = Math.min(nodes.length, n);
+      while (nodes.length < n) nodes.push(makeNode());
+      pointer.target = -1;
+      link();
+    };
+
     let W = 0, H = 0;
     let nodes = [], edges = [], msgs = [], pulses = [], sparks = [], trails = [], shocks = [];
     let sinceLink = 0, ambient = 2.5, mouseCool = 0, clock = 0;
@@ -512,7 +584,7 @@ const termLang = lang === 'en' ? undefined : 'en';
     const onPercolate = (c) => {
       c.perc = true;
       shocks.push({ x: c.x, y: c.y, t: 0 });
-      const secs = Math.max(0.1, clock - c.t0).toFixed(1).replace('.', DECIMAL);
+      const secs = Math.max(0.1, (clock - c.t0) / season).toFixed(1).replace('.', DECIMAL);
       say(fill(MSG_PERC, { s: secs }), true, 4);
     };
 
@@ -576,6 +648,25 @@ const termLang = lang === 'en' ? undefined : 'en';
     };
 
     /* ---- Graph construction --------------------------------------------- */
+    let toneAt = () => 220;
+    const makeNode = () => {
+      const x = Math.random() * W;
+      const y = Math.random() * H;
+      const vx = (Math.random() - 0.5) * 15 * reach;
+      const vy = (Math.random() - 0.5) * 15 * reach;
+      return {
+        x, y, vx, vy, bvx: vx, bvy: vy,
+        inh: Math.random() < INH_FRAC,
+        st: 0,        // 0 rest · 1 firing · 2 refractory
+        t: 0,
+        charge: 0,    // excitatory minus inhibitory hits in the window
+        ct: 0,
+        gen: 0,
+        cid: 0,       // cascade that last fired this node
+        nb: [],
+        freq: toneAt(x, y)
+      };
+    };
     const build = () => {
       const r = canvas.getBoundingClientRect();
       if (!r.width || !r.height) return false;
@@ -586,14 +677,13 @@ const termLang = lang === 'en' ? undefined : 'en';
       canvas.height = Math.round(H * dpr);
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
 
-      const count = Math.max(18, Math.round(((W * H) / 11000) * DENSITY));
       /* A-minor pentatonic across three octaves. Pitch is a smooth function
          of birth position, so graph neighbours — the nodes that actually
          fire in sequence — land on consonant intervals. */
       const SEMI = [0, 3, 5, 7, 10];
       const ph1 = Math.random() * TAU;
       const ph2 = Math.random() * TAU;
-      const toneAt = (x, y) => {
+      toneAt = (x, y) => {
         const f =
           1.9 * Math.sin((x / W) * 3.1 + ph1) +
           1.9 * Math.cos((y / H) * 2.3 + ph2) +
@@ -603,25 +693,7 @@ const termLang = lang === 'en' ? undefined : 'en';
         return 440 * Math.pow(2, (midi - 69) / 12);
       };
 
-      nodes = [];
-      for (let i = 0; i < count; i++) {
-        const x = Math.random() * W;
-        const y = Math.random() * H;
-        const vx = (Math.random() - 0.5) * 15;
-        const vy = (Math.random() - 0.5) * 15;
-        nodes.push({
-          x, y, vx, vy, bvx: vx, bvy: vy,
-          inh: Math.random() < INH_FRAC,
-          st: 0,        // 0 rest · 1 firing · 2 refractory
-          t: 0,
-          charge: 0,    // excitatory minus inhibitory hits in the window
-          ct: 0,
-          gen: 0,
-          cid: 0,       // cascade that last fired this node
-          nb: [],
-          freq: toneAt(x, y)
-        });
-      }
+      nodes = Array.from({ length: nodeCount() }, makeNode);
       msgs = [];
       pulses = [];
       sparks = [];
@@ -635,13 +707,14 @@ const termLang = lang === 'en' ? undefined : 'en';
     /* Rebuild the edge set from current positions. O(n²), but n is ~100–200
        and this runs a couple of times a second, not per frame. */
     const link = () => {
+      const far = RADIUS * reach;
       edges = [];
       for (const nd of nodes) nd.nb = [];
       for (let i = 0; i < nodes.length; i++) {
         for (let j = i + 1; j < nodes.length; j++) {
           const dx = dxOf(nodes[i].x, nodes[j].x);
           const dy = dyOf(nodes[i].y, nodes[j].y);
-          if (dx * dx + dy * dy >= RADIUS * RADIUS) continue;
+          if (dx * dx + dy * dy >= far * far) continue;
           edges.push([i, j]);
           nodes[i].nb.push(j);
           nodes[j].nb.push(i);
@@ -698,7 +771,7 @@ const termLang = lang === 'en' ? undefined : 'en';
         .sort((p, q) => p[1] - q[1])
         .slice(0, inh ? FANOUT_I : FANOUT);
       for (const [j, d] of targets) {
-        const mean = Math.max(0.12, d / MSG_V);
+        const mean = Math.max(0.12, d / (MSG_V * reach));
         /* Inverse-transform sampling of Exp(1/mean) when random delays are
            on; otherwise the deterministic transit time. */
         const dur = mode.expDelay
@@ -1224,7 +1297,7 @@ const termLang = lang === 'en' ? undefined : 'en';
     const loop = (now) => {
       const dt = Math.min(0.05, last ? (now - last) / 1000 : 0.016);
       last = now;
-      step(dt);
+      step(dt * season);
       draw();
       raf = requestAnimationFrame(loop);
     };
@@ -1363,6 +1436,22 @@ const termLang = lang === 'en' ? undefined : 'en';
       });
     });
 
+    const dayInput = root.querySelector('[data-perc-day]');
+    const dayOut = root.querySelector('[data-perc-day-text]');
+    const showDay = (day) => {
+      setDay(day);
+      if (!dayInput) return;
+      const text = dayText(day);
+      setText(dayOut, text);
+      dayInput.setAttribute('aria-valuetext', text);
+    };
+    const day0 = today();
+    if (dayInput) {
+      dayInput.value = String(day0);
+      dayInput.addEventListener('input', () => showDay(Number(dayInput.value)));
+    }
+    showDay(day0);
+
     const setPanel = (open) => {
       if (!panel || !panelBtn) return;
       panel.hidden = !open;
@@ -1405,9 +1494,14 @@ const termLang = lang === 'en' ? undefined : 'en';
     if (panelBtn && panel) {
       panelBtn.addEventListener('click', (e) => {
         e.stopPropagation();
-        setPanel(panel.hidden);
+        /* The band is too short for the panel, so there the button opens
+           the whole field with the panel up. */
+        if (expandable && !expanded) {
+          setExpanded(true);
+          setPanel(true);
+        } else setPanel(panel.hidden);
       });
-      /* In the band a click elsewhere dismisses the panel; in the full
+      /* On the 404 page a click elsewhere dismisses the panel; in the full
          window clicks on the field are play, and the panel stays put. */
       document.addEventListener('click', (e) => {
         if (!panel.hidden && !expanded && !controls.contains(e.target)) setPanel(false);

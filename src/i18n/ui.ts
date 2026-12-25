@@ -86,6 +86,10 @@ const en = {
     msgIdle: 'click anywhere to start a cascade',
     msgPercolated: 'percolated: half the graph in {s} s',
     firingOf: '{n} of {m}',
+    season: 'The field keeps Reykjavík time: sparse and slow in the dark of December, crowded and restless in June.',
+    daylight: 'Daylight',
+    dayOf: '{d} {m}: {h} h {n} min',
+    months: ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'],
     /* Passed to the script rather than left to Intl: browsers with trimmed
        ICU data (some headless/mobile builds) have no Icelandic locale and
        would silently print "7.7". */
@@ -597,6 +601,10 @@ const is: Dict = {
     msgIdle: 'smelltu hvar sem er til að hefja keðjuverkun',
     msgPercolated: 'hálft netið kviknaði á {s} s',
     firingOf: '{n} af {m}',
+    season: 'Netið fylgir dagsbirtunni í Reykjavík: gisið og hægt í skammdeginu, þétt og órólegt í júní.',
+    daylight: 'Dagsbirta',
+    dayOf: '{d}. {m}: {h} klst. {n} mín.',
+    months: ['janúar', 'febrúar', 'mars', 'apríl', 'maí', 'júní', 'júlí', 'ágúst', 'september', 'október', 'nóvember', 'desember'],
     decimal: ','
   },
   home: {
