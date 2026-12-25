@@ -1,0 +1,5 @@
+date: 2026-12-06
+text: "New paper on translating 1.5 million conversations into Icelandic with the help of the national term bank, to train language models on. The data and code are open (arXiv preprint)."
+link: https://arxiv.org/abs/2612.09840
+text_is: "Ný grein um þýðingu á 1,5 milljónum samtala á íslensku með hjálp Íðorðabankans, til að þjálfa mállíkön. Gögnin og kóðinn eru opin (forprent á arXiv)."
+kind: paper

@@ -1229,3 +1229,58 @@ einarsson2026beyond:
   links:
     arxiv: https://arxiv.org/abs/2610.36230
     huggingface: https://huggingface.co/collections/hafsteinn/icelandic-modernbert
+
+einarsson2026grounding:
+  theme: nlp-is
+  summary: |
+    Translates 1.5 million English instruction conversations into
+    Icelandic with an open-weight model that is given the approved terms
+    from Íðorðabankinn, the Icelandic term bank. The glossary raises the
+    share of specialised terms written with the bank's word from 51% to
+    70%, but a quarter of the translations then use a term in the wrong
+    sense. Released as unchecked machine translation, with code. arXiv
+    preprint.
+  summary_is: |
+    Þýðir 1,5 milljónir enskra samtala úr þjálfunargögnum mállíkana á
+    íslensku með opnu líkani sem fær viðurkennd íðorð úr Íðorðabankanum.
+    Orðalistinn hækkar hlutfall sérhæfðra orða sem eru þýdd með orði
+    bankans úr 51% í 70%, en í fjórðungi þýðinganna er íðorð þá notað í
+    rangri merkingu. Gögnin eru gefin út sem óyfirfarnar vélþýðingar,
+    ásamt kóða. Forprent á arXiv.
+  links:
+    arxiv: https://arxiv.org/abs/2612.09840
+    dataset: https://huggingface.co/datasets/hafsteinn/dolci-instruct-is-muse
+    code: https://github.com/Haffi112/dolci-icelandic-translation
+
+enevoldsen2026multilingual:
+  theme: nlp-is
+  summary: |
+    Introduces a mathematical reasoning dataset of 30,000 matched
+    question-answer pairs in 15 languages, generated from templates, and
+    measures what decides how well a model's abilities carry over
+    between languages. Model size matters most, followed by a language's
+    resource level, reasoning and how different the languages are.
+    arXiv preprint.
+  summary_is: |
+    Kynnir gagnasafn með 30.000 samsvarandi stærðfræðidæmum á 15
+    tungumálum, búin til út frá sniðmátum, og mælir hvað ræður því hversu
+    vel geta mállíkana flyst á milli tungumála. Stærð líkansins skiptir
+    mestu, síðan hve mikið er til af gögnum á málinu, rökhugsun og hve
+    ólík málin eru. Forprent á arXiv.
+  links:
+    arxiv: https://arxiv.org/abs/2610.03367
+
+fakharzadehjahromy2026saga:
+  theme: nlp-is
+  summary: |
+    Improves the grammar of language models for Danish, Icelandic and
+    Norwegian without human judgements, by using dependency parsers to
+    choose which outputs to train on. Native speakers preferred the
+    results in Danish (69%) and Icelandic (80%). arXiv preprint.
+  summary_is: |
+    Bætir málfræði mállíkana á dönsku, íslensku og norsku án þess að fólk
+    þurfi að meta textann, með því að nota þáttara til að velja hvaða
+    svör líkanið lærir af. Fólk með málin að móðurmáli tók niðurstöðurnar
+    fram yfir í dönsku (69%) og íslensku (80%). Forprent á arXiv.
+  links:
+    arxiv: https://arxiv.org/abs/2608.06179

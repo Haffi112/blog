@@ -231,6 +231,18 @@ outreach:
     end: 2020
 
 media_appearances:
+  - date: 2026-12-15
+    title_is: "Hvað er að gerast með íslenskuna?"
+    title_en: "What is happening to the Icelandic language?"
+    outlet: "Resonans"
+    type: article
+    url: "https://resonans.dmjx.dk/artikler/what-is-happening-to-the-icelandic-language/250760"
+  - date: 2026-11-18
+    title_is: "Stafrænt fullveldi hluti af sjálfstæðisbaráttu nútímans"
+    title_en: "Digital sovereignty is part of today’s struggle for independence"
+    outlet: "RÚV"
+    type: article
+    url: "https://www.ruv.is/frettir/innlent/2026-11-18-stafraent-fullveldi-hluti-af-sjalfstaedisbarattu-nutimans-492923"
   - date: 2026-10-05
     title_is: "Hlaðvarp Kára Stef: Mun gervigreindin tortíma okkur eða bjarga?"
     title_en: "Kári Stefánsson's podcast: will AI destroy us or save us?"
@@ -267,6 +279,12 @@ media_appearances:
     outlet: "Vísir"
     type: article
     url: "https://www.visir.is/g/20262939056d/tor-timir-gervi-greindin-mann-kyninu-"
+  - date: 2026-09-16
+    title_is: "Nýnemum í tölvunarfræði og tengdum greinum fækkaði um þriðjung milli ára"
+    title_en: "New students in computer science and related fields down by a third in a year"
+    outlet: "RÚV"
+    type: article
+    url: "https://www.ruv.is/frettir/innlent/2026-09-16-nynemum-i-tolvunarfraedi-og-tengdum-greinum-faekkadi-um-thridjung-milli-ara-487214"
   - date: 2026-07-24
     title_is: "Skynet langt undan en íslensk stjórnvöld þurfa að vera undirbúin"
     title_en: "Skynet is a long way off, but Icelandic authorities need to be prepared"

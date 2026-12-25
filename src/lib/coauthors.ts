@@ -49,6 +49,7 @@ const ALIASES: Record<string, Author> = {
   'Ines, Clara': { last: 'Saldarriaga Giraldo', first: 'Clara Ines' },
   'Palacio, MI': { last: 'Palacio Mejia', first: 'Maria Isabel' },
   'Mejia, Maria Isabel Palacio': { last: 'Palacio Mejia', first: 'Maria Isabel' },
+  'Nielsen, Dan Saattrup': { last: 'Smart', first: 'Dan Saattrup' },
   'Juto, Garðar Ingvarsson': { last: 'Ingvarsson Juto', first: 'Garðar' }
 };
 

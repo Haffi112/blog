@@ -29,7 +29,7 @@ export interface MediaItem {
  * Icelandic outlet, so its `title_is` is the original headline and
  * `title_en` a gloss; for these it is the other way round.
  */
-const ENGLISH_OUTLETS = new Set(['The Guardian']);
+const ENGLISH_OUTLETS = new Set(['The Guardian', 'Resonans']);
 
 /** The language the linked piece itself is in. */
 export const sourceLang = (m: MediaItem): 'en' | 'is' =>
