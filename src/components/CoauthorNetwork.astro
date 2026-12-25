@@ -1,0 +1,140 @@
+---
+/** The co-author network on the Lab page; src/lab/network.ts makes it move. */
+import publications from '~/data/publications.json';
+import type { Publication } from '~/data/publications.schema';
+import { useTranslations } from '~/i18n/utils';
+import type { Lang } from '~/i18n/utils';
+import { buildNetwork, layout } from '~/lib/coauthors';
+
+interface Props { lang?: Lang }
+const { lang = 'en' } = Astro.props;
+const t = useTranslations(lang).lab.network;
+const W = 600;
+const H = 540;
+const net = buildNetwork(publications as unknown as Publication[]);
+const pos = layout(net, W, H);
+const years = net.papers.map((p) => p.year);
+const [first, last] = [Math.min(...years), Math.max(...years)];
+const size = (i: number) => (net.people[i].me ? 9 : 3.2 + Math.sqrt(net.people[i].papers.length) * 1.1);
+/** One path per year, so the slider only has to hide paths. */
+const lines = (mine: boolean) =>
+  [...new Set(years)].flatMap((y) => {
+    const d = net.links.filter(([a, , s]) => (a === 0) === mine && s === y).map(([a, b]) => `M${pos[a]}L${pos[b]}`).join('');
+    return d ? [{ y, d }] : [];
+  });
+const named: { i: number; y: number }[] = [];
+net.people.forEach((p, i) => {
+  if (p.papers.length < 8) return;
+  const above = pos[i][1] - size(i) - 5;
+  // Two names side by side: the later one goes under its dot.
+  const clash = named.some((o) => Math.abs(pos[o.i][0] - pos[i][0]) < 90 && Math.abs(o.y - above) < 24);
+  named.push({ i, y: clash ? pos[i][1] + size(i) + 14 : above });
+});
+const list = net.people.map((p, i) => ({ ...p, i })).sort((a, b) => a.name.localeCompare(b.name, 'is'));
+const data = {
+  names: net.people.map((p) => p.name),
+  papers: net.papers.map(({ title, year, people }) => ({ title, year, people }))
+};
+---
+<div data-net data-strings={JSON.stringify(t.strings)} class="mt-5">
+  <div class="net-controls flex flex-wrap items-end gap-x-6 gap-y-4">
+    <label class="grid grid-cols-[minmax(0,1fr)] gap-1.5 min-w-0 max-w-full">
+      <span class="meta">{t.pick}</span>
+      <select data-net-pick class="net-select">
+        <option value="">{t.nobody}</option>
+        {list.map((p) => <option value={p.i}>{p.name} ({p.papers.length})</option>)}
+      </select>
+    </label>
+    <fieldset>
+      <legend class="meta mb-1.5">{t.need}</legend>
+      <div class="flex">
+        {[1, 2, 3].map((n) => (
+          <label class="net-need"><input type="radio" name="net-need" value={n} checked={n === 2} /><span>{n}</span></label>
+        ))}
+      </div>
+    </fieldset>
+    <label class="grid gap-1.5">
+      <span class="meta">{t.year} <output data-net-year-out>{last}</output></span>
+      <input data-net-year type="range" min={first} max={last} value={last} class="net-range" />
+    </label>
+    <label class="flex items-center gap-2 meta cursor-pointer min-h-9"><input data-net-me type="checkbox" checked class="net-check" />{t.me}</label>
+  </div>
+  <svg data-net-svg viewBox={`0 0 ${W} ${H}`} role="img" aria-label={t.alt} class="net mt-5">
+    {lines(true).map(({ y, d }) => <path data-since={y} data-mine class="net-mine" d={d} />)}
+    {lines(false).map(({ y, d }) => <path data-since={y} class="net-tie" d={d} />)}
+    <path data-net-lit class="net-lit" />
+    {net.people.map((p, i) => <circle data-i={i} class:list={['net-dot', p.me && 'net-dot--me']} cx={pos[i][0]} cy={pos[i][1]} r={size(i).toFixed(1)} />)}
+    {named.map(({ i, y }) => (
+      <text data-name={i} class="net-name" x={pos[i][0]} y={y.toFixed(1)} text-anchor="middle">{net.people[i].name.split(' ').at(-1)}</text>
+    ))}
+    <text data-net-label class="net-name net-name--hover"></text>
+  </svg>
+  <p data-net-status role="status" class="mt-3 min-h-[3em] font-prose text-[1.0625rem] leading-[1.5] text-ink"></p>
+  <script type="application/json" data-net-data set:html={JSON.stringify(data).replace(/</g, '\\u003c')} />
+</div>
+
+<script>
+  import '~/lab/network';
+</script>
+
+<style>
+  :global(html:not(.js)) .net-controls { display: none; }
+  .net { display: block; width: 100%; height: auto; cursor: pointer; touch-action: manipulation; }
+  .net path { fill: none; }
+  .net-tie { stroke: var(--color-ink); stroke-opacity: 0.16; stroke-width: 0.7; }
+  .net-mine { stroke: var(--color-ink); stroke-opacity: 0.05; stroke-width: 0.7; }
+  .net-lit { stroke: var(--color-accent-primary); stroke-opacity: 0.35; stroke-width: 0.9; }
+  .net-dot {
+    fill: color-mix(in oklch, var(--color-ink) 45%, var(--color-bg));
+    stroke: var(--color-bg);
+    stroke-width: 1.2;
+    transition: fill 250ms;
+  }
+  .net-dot--me { fill: var(--color-ink); }
+  .net-dot:global(.is-lit), .net-dot:global(.is-seed) { fill: var(--color-accent-primary); }
+  .net-dot:global(.is-seed) { stroke: var(--color-ink); stroke-width: 1.8; }
+  .net :global(.is-away) { visibility: hidden; }
+  .net-name {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    fill: var(--color-ink);
+    stroke: var(--color-bg);
+    stroke-width: 4px;
+    paint-order: stroke;
+    pointer-events: none;
+  }
+  .net-name--hover { font-size: 13px; }
+  .net:global(.is-naming) .net-name:not(.net-name--hover) { opacity: 0.25; }
+  .net-select {
+    width: 100%;
+    max-width: 21rem;
+    min-height: 2.25rem;
+    border: 1px solid color-mix(in oklch, var(--color-ink) 50%, var(--color-bg));
+    background: var(--color-bg);
+    color: var(--color-ink);
+    font-family: var(--font-mono);
+    font-size: 0.8125rem;
+    padding: 0 0.5rem;
+  }
+  .net-need { position: relative; cursor: pointer; }
+  .net-need input { position: absolute; inset: 0; opacity: 0; cursor: pointer; }
+  .net-need span {
+    display: grid;
+    place-items: center;
+    width: 2.5rem;
+    height: 2.25rem;
+    margin-left: -1px;
+    border: 1px solid color-mix(in oklch, var(--color-ink) 50%, var(--color-bg));
+    font-family: var(--font-mono);
+    font-size: 0.8125rem;
+  }
+  .net-need input:checked + span { background: var(--color-ink); color: var(--color-bg); }
+  .net-need input:focus-visible + span { outline: 2px solid var(--color-accent-primary); outline-offset: 2px; }
+  .net-range { width: 10rem; height: 2.25rem; accent-color: var(--color-accent-primary); }
+  .net-check { width: 1.1rem; height: 1.1rem; accent-color: var(--color-accent-primary); }
+  @media (max-width: 639px) {
+    .net-name { font-size: 18px; }
+    .net-name--hover { font-size: 22px; }
+  }
+  @media (prefers-reduced-motion: reduce) { .net-dot { transition: none; } }
+</style>

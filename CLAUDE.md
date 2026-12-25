@@ -16,7 +16,7 @@ npm run build        # parse-bib → cv → astro build (full prod build)
 npm run preview      # serve ./dist
 npm run parse-bib    # references.bib + pub-overrides.yaml → src/data/publications.json
 npm run cv           # regenerate public/cv.pdf and public/cv-long.pdf
-npm test             # vitest (the bib parser and the Lab's word alignment)
+npm test             # vitest (the bib parser, the Lab's word alignment and mazes)
 npm run test:watch
 npx vitest run scripts/__tests__/parse-bib.test.ts    # single test file
 npx astro sync       # fix "Cannot find module 'astro:content'"
@@ -64,7 +64,7 @@ Key invariants:
 | Translate a blog post | Copy it to `src/content/blog/is/<same filename>.mdx` and translate (see "Bilingual site") |
 | Mark publication as "selected" / set theme | `src/data/pub-overrides.yaml` (key is the BibTeX citekey) |
 | Add student / course / project / talk | One YAML in the matching `src/content/{students,teaching,projects,talks}/` (talks are listed at `/writing/#talks`) |
-| The Lab (`/lab/`: fill-the-gap game, language model in the browser, he/she chart, simulations) | `src/views/LabPage.astro`, strings in `lab.*` in `src/i18n/ui.ts`. Sentences and job titles are lists at the top of `scripts/lab/make_examples.py`; run it with `uv run` to regenerate `src/data/lab-examples.json`. See "The Lab's language model" |
+| The Lab (`/lab/`: fill-the-gap game, language model in the browser, he/she chart, MazeEval game, co-author network, simulations) | `src/views/LabPage.astro`, strings in `lab.*` in `src/i18n/ui.ts`. Sentences and job titles are lists at the top of `scripts/lab/make_examples.py`; run it with `uv run` to regenerate `src/data/lab-examples.json`. See "The Lab's language model" |
 | Change CV-only data (positions, education, awards, outreach roles) | `src/data/cv-static.yaml`, then `npm run cv`. The short CV must stay at 2 pages (the download label says so): check with `pdfinfo public/cv.pdf` |
 | How author lists are printed (site and CV) | `displayAuthors()` in `src/lib/format-authors.ts`: up to six authors in full, otherwise the first three, an ellipsis, your name and "et al." — also for consortium papers whose BibTeX ends in `and others` before reaching you |
 | Front page (masthead, lead story, stream, side column) | `src/views/HomePage.astro`. The lead is the newest blog post; the stream is news + posts (`getNews`), each labelled by `kind`; the side column has the portrait, bio and five selected publications. Masthead text and bio are `hero.*` in `src/i18n/ui.ts`; the band is `src/components/Masthead.astro` |
@@ -116,6 +116,8 @@ Every `.mdx` post inherits a few things automatically. Worth knowing before touc
 - **Changing the model:** edit `SIZE` in `scripts/lab/export_model.py`, `uv run scripts/lab/export_model.py`, then bump `MODEL_VERSION` in `src/lab/worker.ts` or returning visitors keep the old copy.
 - **Hide words by replacing token ids, never by typing `[MASK]` into the text.** The tokenizer pads the pieces around a typed mask with spaces the model never saw, and the answers get visibly worse.
 - **The exported model returns logits for one position per row.** Logits for every token would be about 10 MB per row for a long sentence. Keep the decoder's input three-dimensional (`scripts/lab/model.py`), or quantising stores the embedding table twice.
+- **MazeEval game** (`#maze`): `src/lab/maze.ts` makes the mazes (tested in `scripts/__tests__/lab-maze.test.ts`), `mazegame.ts` is the interface. The text follows the prompt in the paper's appendix, and the model results are Table 1. The daily maze is seeded by the UTC date; changing `makeMaze` or `dailySeed` changes today's maze for people who are mid-game.
+- **Co-author network** (`#network`): `src/lib/coauthors.ts` builds it from `publications.json` at build time (merging name spellings, and a layout with nothing random in it), `CoauthorNetwork.astro` draws it, `src/lab/cascade.ts` has the rules and `network.ts` the interface. Tested in `scripts/__tests__/coauthors.test.ts`. If a new paper makes someone appear twice, add the odd spelling to `ALIASES`; never loosen the initials rule, which keeps namesakes apart.
 - `/simulations/` redirects to the Lab's last section; the standalone pages in `public/simulations/` keep their addresses.
 
 ## Things that have bitten people
@@ -141,7 +143,7 @@ Every `.mdx` post inherits a few things automatically. Worth knowing before touc
 - **The hero model sits near a sharp threshold on purpose.** At r = 2 with inhibition on, about half of all cascades percolate — that bimodality (fizzle or sweep) is what makes it worth watching. Small changes to `DENSITY`, `FANOUT`, `INH_FRAC` or `INH_W` swing it to "always fizzles" or "always floods". Re-tune by fast-forwarding: expose `step`/`randomSeed` temporarily, run a few hundred seeded cascades with `step(0.05)` in a loop, and look at the median size and percolation rate — not by watching it. Inhibitory hits subtract from charge (excitatory minus inhibitory ≥ r), which is the PhD model; a blocking/refractory version of inhibition killed almost every front.
 - **The brand mark is "quiet paper" now.** `public/favicon.svg` is an ink tile with a paper Newsreader "H" (bold, small optical size — the regular cut's crossbar vanishes at 16px) and a rust node dot; it flips to paper-on-ink under `prefers-color-scheme: dark`. `favicon.ico` (16/32/48) and `apple-touch-icon-precomposed.png` (180) are rasterised from a static variant with `rsvg-convert` + `magick`. Keep all three in sync.
 - **Favicon caches everywhere.** `public/favicon.ico` is what Chrome and Safari hit first — after changing the SVG, regenerate it and the touch icon too.
-- **Link checking.** `.github/workflows/links.yml` builds the site weekly and runs lychee over every link in `dist/`. Sites that block bots (mbl.is, LinkedIn, X, TikTok, Scholar) are listed in `.lycheeignore`; add to it rather than accepting 403s globally.
+- **Link checking.** `.github/workflows/links.yml` builds the site weekly and runs lychee over every link in `dist/`. Sites that block bots (mbl.is, LinkedIn, X, TikTok, Scholar) are listed in `.lycheeignore`; add to it rather than accepting 403s globally. DOIs are not followed to the publisher (most answer 403) but looked up at `doi.org/api/handles/`, through `--remap` in the workflow, so a mistyped DOI still fails.
 
 ## Deploy
 

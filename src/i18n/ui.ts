@@ -280,12 +280,14 @@ const en = {
   lab: {
     title: 'Lab',
     description:
-      "Try Hafsteinn Einarsson's research: guess hidden words against Icelandic language models, run one in your own browser, and play with simulations of percolation and neurons.",
+      "Try Hafsteinn Einarsson's research: guess hidden words against Icelandic language models, run one in your own browser, find your way through a maze the way they do, and play with simulations of percolation and neurons.",
     lede: 'Research you can try instead of reading about it.',
     sections: {
       gap: 'Fill the gap',
       live: 'Your own sentence',
       pronoun: 'He or she?',
+      maze: 'Be the model',
+      network: 'Pass it on',
       simulations: 'Simulations'
     },
     yourWord: 'Your word',
@@ -328,6 +330,58 @@ const en = {
       she: 'she →',
       gender: { m: 'masc.', f: 'fem.' },
       note: 'The share of “hún” when only “hún” and “hann” are counted. A handful of job titles I picked, not a replication of the paper.'
+    },
+    maze: {
+      daily: "Today's maze, 7 × 7",
+      small: 'Small, 5 × 5',
+      large: 'Large, 9 × 9',
+      quit: 'Give up and show the map',
+      history: 'Your travel history',
+      keys: 'The arrow keys work too.',
+      best: 'shortest route',
+      walk: 'your route',
+      noscript: 'The game needs JavaScript.',
+      /* Filled in by src/lab/mazegame.ts. The first block follows the
+         prompt in the paper's appendix. */
+      strings: {
+        see: 'You can see how many cells you can move in each direction:',
+        dirs: { north: 'North', south: 'South', east: 'East', west: 'West' },
+        short: { north: 'N', south: 'S', east: 'E', west: 'W' },
+        cell: '{n} cell',
+        cells: '{n} cells',
+        to: 'to cell {c}',
+        position: 'Your current position is {c}.',
+        goal: 'The goal is at position {c}.',
+        moved: 'At {from} [saw: {saw}] Moved {d} to position {to}',
+        wall: 'You walked into a wall going {d}.',
+        again: 'Visit number {n} to {c}. The tenth ends the game.',
+        won: 'You made it in {steps} steps. The shortest route is {best}.',
+        loop: 'That was your tenth visit to the same cell, so the game is over. Every failed run in the paper ended this way. The shortest route is {best} steps.',
+        budget: 'You are out of moves. The shortest route is {best} steps.',
+        gaveUp: 'The shortest route is {best} steps. You had taken {steps}.',
+        stats: 'Returns to a cell you had already visited: {back}. Walls walked into: {walls}.',
+        models5: 'Of the eight models in the paper, seven solved at least one of five mazes of this size, in English and in Icelandic.',
+        models7: 'Of the eight models in the paper, seven solved at least one of five mazes of this size, in English and in Icelandic.',
+        models9: 'Of the eight models in the paper, four solved at least one of five mazes of this size in English. In Icelandic only one did.',
+        tomorrow: 'There is a new maze tomorrow.',
+        today: "You have solved today's maze, in {steps} steps.",
+        mapLabel: 'Map of the maze with your route and the shortest route'
+      }
+    },
+    network: {
+      pick: 'Start with',
+      nobody: 'Choose a person',
+      need: 'Co-authors needed',
+      year: 'Papers up to',
+      me: 'Include me',
+      alt: 'Network of my co-authors. Each dot is a person, and a line joins two people who have written a paper together with me.',
+      strings: {
+        whole: 'Up to {year}: {n} people, all connected.',
+        split: 'Up to {year}: {n} people in {g} separate groups.',
+        stuck: 'It started with the authors of “{title}” ({year}) and went no further: {k} of {n} people.',
+        one: 'It started with the authors of “{title}” ({year}) and reached {k} of {n} people in one round.',
+        many: 'It started with the authors of “{title}” ({year}) and reached {k} of {n} people in {r} rounds.'
+      }
     },
     sims: {
       standard: 'Synchronous bootstrap percolation',
@@ -589,12 +643,14 @@ const is: Dict = {
   lab: {
     title: 'Tilraunastofa',
     description:
-      'Prófaðu rannsóknir Hafsteins Einarssonar: giskaðu á falin orð á móti íslenskum mállíkönum, keyrðu líkan í eigin vafra og skoðaðu hermanir af percolation og taugungum.',
+      'Prófaðu rannsóknir Hafsteins Einarssonar: giskaðu á falin orð á móti íslenskum mállíkönum, keyrðu líkan í eigin vafra, rataðu í völundarhúsi eins og þau og skoðaðu hermanir af percolation og taugungum.',
     lede: 'Rannsóknir sem þú getur prófað í stað þess að lesa um þær.',
     sections: {
       gap: 'Fylltu í eyðuna',
       live: 'Þín eigin setning',
       pronoun: 'Hann eða hún?',
+      maze: 'Vertu mállíkanið',
+      network: 'Láttu það ganga',
       simulations: 'Hermanir'
     },
     yourWord: 'Þitt orð',
@@ -637,6 +693,56 @@ const is: Dict = {
       she: 'hún →',
       gender: { m: 'karlkyn', f: 'kvenkyn' },
       note: 'Hlutfall „hún“ þegar aðeins „hún“ og „hann“ eru talin. Nokkur starfsheiti sem ég valdi, ekki endurtekning á rannsókninni í greininni.'
+    },
+    maze: {
+      daily: 'Völundarhús dagsins, 7 × 7',
+      small: 'Lítið, 5 × 5',
+      large: 'Stórt, 9 × 9',
+      quit: 'Gefast upp og sjá kortið',
+      history: 'Ferðasagan þín',
+      keys: 'Örvalyklarnir virka líka.',
+      best: 'stysta leið',
+      walk: 'þín leið',
+      noscript: 'Leikurinn þarf JavaScript.',
+      strings: {
+        see: 'Þú sérð hversu marga reiti þú kemst í hverja átt:',
+        dirs: { north: 'Norður', south: 'Suður', east: 'Austur', west: 'Vestur' },
+        short: { north: 'N', south: 'S', east: 'A', west: 'V' },
+        cell: '{n} reitur',
+        cells: '{n} reitir',
+        to: 'að reit {c}',
+        position: 'Þú ert á reit {c}.',
+        goal: 'Markið er á reit {c}.',
+        moved: 'Á {from} [sýn: {saw}] Fór í {d} á reit {to}',
+        wall: 'Þú gekkst á vegg í {d}.',
+        again: 'Heimsókn númer {n} á {c}. Sú tíunda bindur enda á leikinn.',
+        won: 'Þú komst á leiðarenda í {steps} skrefum. Stysta leiðin er {best}.',
+        loop: 'Þetta var tíunda heimsóknin á sama reit og leiknum er lokið. Allar misheppnaðar tilraunir líkananna í greininni enduðu svona. Stysta leiðin er {best} skref.',
+        budget: 'Skrefin eru búin. Stysta leiðin er {best} skref.',
+        gaveUp: 'Stysta leiðin er {best} skref. Þú hafðir tekið {steps}.',
+        stats: 'Endurkomur á reit sem þú hafðir þegar heimsótt: {back}. Árekstrar við vegg: {walls}.',
+        models5: 'Af átta líkönum í greininni leystu sjö að minnsta kosti eitt af fimm völundarhúsum af þessari stærð, bæði á ensku og íslensku.',
+        models7: 'Af átta líkönum í greininni leystu sjö að minnsta kosti eitt af fimm völundarhúsum af þessari stærð, bæði á ensku og íslensku.',
+        models9: 'Af átta líkönum í greininni leystu fjögur að minnsta kosti eitt af fimm völundarhúsum af þessari stærð á ensku. Á íslensku tókst það aðeins einu.',
+        tomorrow: 'Nýtt völundarhús kemur á morgun.',
+        today: 'Þú hefur leyst völundarhús dagsins, í {steps} skrefum.',
+        mapLabel: 'Kort af völundarhúsinu með þinni leið og stystu leið'
+      }
+    },
+    network: {
+      pick: 'Byrja hjá',
+      nobody: 'Veldu manneskju',
+      need: 'Meðhöfundar sem þarf',
+      year: 'Greinar til og með',
+      me: 'Hafa mig með',
+      alt: 'Net meðhöfunda minna. Hver punktur er manneskja og lína tengir tvær manneskjur sem hafa skrifað grein saman með mér.',
+      strings: {
+        whole: 'Til og með {year}: {n} manns og allir tengjast.',
+        split: 'Til og með {year}: {n} manns. Fjöldi aðskilinna hópa: {g}.',
+        stuck: 'Hugmyndin byrjaði hjá höfundum „{title}“ ({year}) og fór ekki lengra: {k} af {n}.',
+        one: 'Hugmyndin byrjaði hjá höfundum „{title}“ ({year}) og náði til {k} af {n} í einni umferð.',
+        many: 'Hugmyndin byrjaði hjá höfundum „{title}“ ({year}) og náði til {k} af {n}. Fjöldi umferða: {r}.'
+      }
     },
     sims: {
       standard: 'Samstillt bootstrap percolation',

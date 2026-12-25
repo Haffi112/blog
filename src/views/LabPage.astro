@@ -1,4 +1,5 @@
 ---
+import CoauthorNetwork from '~/components/CoauthorNetwork.astro';
 import BaseLayout from '~/components/BaseLayout.astro';
 import PageShell from '~/components/PageShell.astro';
 import SectionHeading from '~/components/SectionHeading.astro';
@@ -26,13 +27,15 @@ const bytes = downloadSize();
 const size = Math.round(bytes / 1e6);
 const pct = (p: number) => (p < 0.01 ? '<1%' : `${Math.round(p * 100)}%`);
 
-const sections = (['gap', 'live', 'pronoun', 'simulations'] as const).map((id) => ({ id, label: l.sections[id] }));
+const sections = (['gap', 'live', 'pronoun', 'maze', 'network', 'simulations'] as const).map((id) => ({ id, label: l.sections[id] }));
 const sims = [
   { href: '/simulations/standard-percolation.html', label: l.sims.standard },
   { href: '/simulations/dscaling.html', label: l.sims.dscaling },
   { href: '/simulations/izhikevich_neuron.html', label: l.sims.izhikevich }
 ];
 const paper = 'https://arxiv.org/abs/2610.36230';
+const mazePaper = 'https://arxiv.org/abs/2507.20395';
+const mazeGame = 'https://hafst1.is/maze-navigation-game/';
 const biasPaper = 'https://aclanthology.org/2024.lrec-main.671/';
 ---
 <BaseLayout title={l.title} description={l.description} lang={lang}>
@@ -192,6 +195,71 @@ const biasPaper = 'https://aclanthology.org/2024.lrec-main.671/';
       </figure>
     </section>
 
+    <section id="maze" class="mt-16 scroll-mt-20">
+      <SectionHeading title={l.sections.maze} />
+      <div class="mt-4 prose-body">
+        {lang === 'is' ? (
+          <p>Í <a href={mazePaper} hreflang="en">MazeEval</a> prófaði ég hvort mállíkön geti ratað um völundarhús sem þau sjá ekki. Þau fá aðeins texta: hvar þau eru, hvar markið er og hversu langt er í vegg í hverja átt. Nú er komið að þér. Þú færð sama texta og þau, og kortið birtist að leik loknum. Reitirnir eru taldir frá (0, 0) efst til vinstri. (Í <a href={mazeGame} hreflang="en">eldri útgáfu af leiknum</a> sést borðið.)</p>
+        ) : (
+          <p>In <a href={mazePaper}>MazeEval</a> I tested whether language models can find their way through a maze they cannot see. All they get is text: where they are, where the goal is, and how far away the wall is in each direction. Now it is your turn. You get the same text as they did, and the map appears when the game is over. Cells are counted from (0, 0) at the top left. (An <a href={mazeGame}>earlier version of the game</a> shows you the board.)</p>
+        )}
+      </div>
+      <div data-maze data-strings={JSON.stringify(l.maze.strings)}>
+        <div class="live-js mt-5 flex flex-wrap gap-2">
+          <button type="button" data-maze-start="daily" data-size="7" class="btn-editorial btn-editorial--solid cursor-pointer">{l.maze.daily}</button>
+          <button type="button" data-maze-start="random" data-size="5" class="btn-editorial cursor-pointer">{l.maze.small}</button>
+          <button type="button" data-maze-start="random" data-size="9" class="btn-editorial cursor-pointer">{l.maze.large}</button>
+        </div>
+        <p data-maze-today class="mt-3 font-prose italic text-ink-muted empty:hidden"></p>
+        <noscript><p class="mt-3 font-prose text-ink-muted">{l.maze.noscript}</p></noscript>
+        <div data-maze-board hidden class="mt-6 border border-rule bg-bg-elev p-4 sm:p-5">
+          <p data-maze-prompt tabindex="-1" aria-live="polite" class="whitespace-pre-wrap font-mono text-[0.8125rem] leading-[1.65] text-ink outline-none"></p>
+          <p data-maze-said role="status" class="mt-3 min-h-[1.5em] font-prose italic text-accent-primary"></p>
+          <div data-maze-controls class="mt-2">
+            <div class="maze-pad">
+              {(['north', 'west', 'east', 'south'] as const).map((d) => (
+                <button type="button" data-maze-move={d} style={`grid-area:${d}`} class="btn-editorial justify-center cursor-pointer">{l.maze.strings.dirs[d]}</button>
+              ))}
+            </div>
+            <p class="mt-3 flex flex-wrap items-baseline gap-x-5 gap-y-1">
+              <span class="meta maze-keys">{l.maze.keys}</span>
+              <button type="button" data-maze-quit class="meta underline underline-offset-4 hover:text-accent-primary cursor-pointer">{l.maze.quit}</button>
+            </p>
+          </div>
+          <div data-maze-result hidden tabindex="-1" class="mt-2 outline-none">
+            <div data-maze-verdict class="grid gap-2 font-prose text-[1.0625rem] leading-[1.5] text-ink"></div>
+            <div data-maze-map class="maze-map mt-5"></div>
+            <p class="mt-3 flex flex-wrap gap-x-5 gap-y-1 meta" aria-hidden="true">
+              <span class="inline-flex items-center gap-2"><span class="maze-key maze-key--walk"></span>{l.maze.walk}</span>
+              <span class="inline-flex items-center gap-2"><span class="maze-key maze-key--best"></span>{l.maze.best}</span>
+            </p>
+          </div>
+          <details class="mt-5" open>
+            <summary class="meta cursor-pointer">{l.maze.history}</summary>
+            <ol data-maze-log tabindex="0" aria-label={l.maze.history} class="mt-2 max-h-44 overflow-y-auto list-decimal pl-8 font-mono text-xs leading-[1.7] text-ink-muted"></ol>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <section id="network" class="mt-16 scroll-mt-20">
+      <SectionHeading title={l.sections.network} />
+      <div class="mt-4 prose-body space-y-4">
+        {lang === 'is' ? (
+          <>
+            <p>Doktorsverkefnið mitt fjallaði meðal annars um hvernig virkni breiðist út um net þegar hver hnútur kviknar ekki fyrr en nógu margir nágrannar hans hafa kviknað. Hér er netið fólkið sem ég hef skrifað greinar með. Veldu manneskju og hugmynd kviknar hjá öllum höfundum nýjustu greinar okkar. Aðrir taka við henni þegar nógu margir meðhöfundar þeirra hafa gert það.</p>
+            <p>Prófaðu svo að taka mig út. Ég hef skrifað með öllum á myndinni, svo að tveir meðhöfundar með mér jafngilda einum án mín.</p>
+          </>
+        ) : (
+          <>
+            <p>Part of my PhD was about how activity spreads through a network when each node lights up only after enough of its neighbours have. Here the network is the people I have written papers with. Choose someone, and an idea starts with all the authors of our latest paper. Others take it up once enough of their co-authors have.</p>
+            <p>Then try taking me out. I have written with everyone in the picture, so needing two co-authors with me there is the same as needing one without me.</p>
+          </>
+        )}
+      </div>
+      <CoauthorNetwork lang={lang} />
+    </section>
+
     <section id="simulations" class="mt-16 scroll-mt-20">
       <SectionHeading title={l.sections.simulations} />
       <div class="mt-4 prose-body">
@@ -215,6 +283,7 @@ const biasPaper = 'https://aclanthology.org/2024.lrec-main.671/';
 <script>
   import '~/lab/game';
   import '~/lab/live';
+  import '~/lab/mazegame';
 </script>
 
 <style>
@@ -279,6 +348,31 @@ const biasPaper = 'https://aclanthology.org/2024.lrec-main.671/';
   }
   [data-live-list] :global(.live-guess:hover) { color: var(--color-accent-primary); }
 
+  .maze-pad {
+    display: grid;
+    max-width: 18.75rem;
+    gap: 0.375rem;
+    grid-template: '. north .' 'west . east' '. south .' / minmax(0, 1fr) minmax(0, 1fr) minmax(0, 1fr);
+  }
+  .maze-pad .btn-editorial { padding-inline: 0; touch-action: manipulation; }
+  @media (hover: none) { .maze-keys { display: none; } }
+  .maze-map { max-width: 22rem; }
+  .maze-key { width: 1.5rem; height: 0; border-top: 2px solid var(--color-accent-primary); }
+  .maze-key--best { border-top: 7px solid color-mix(in oklch, var(--color-ink) 16%, transparent); }
+  /* Drawn by mazegame.ts. */
+  .maze-map :global(path) { fill: none; stroke-linejoin: round; }
+  .maze-map :global(.maze-walls) { stroke: var(--color-ink); stroke-width: 1.5; stroke-linecap: square; }
+  .maze-map :global(.maze-best) { stroke: color-mix(in oklch, var(--color-ink) 16%, transparent); stroke-width: 8; }
+  .maze-map :global(.maze-walk) {
+    stroke: var(--color-accent-primary);
+    stroke-width: 1.75;
+    stroke-dasharray: 1;
+    animation: maze-walk linear both;
+  }
+  .maze-map :global(.maze-start) { fill: var(--color-bg-elev); stroke: var(--color-ink); stroke-width: 1.5; }
+  .maze-map :global(.maze-goal) { fill: var(--color-ink); }
+  @keyframes maze-walk { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+
   /* Dot plot. The three sizes are one ordered series: one hue, with dots
      that grow and fill in, so the order survives without colour. */
   .chart { border-collapse: collapse; }
@@ -317,5 +411,6 @@ const biasPaper = 'https://aclanthology.org/2024.lrec-main.671/';
   }
   @media (prefers-reduced-motion: reduce) {
     .live-sentence :global(.live-word) { transition: none; }
+    .maze-map :global(.maze-walk) { animation: none; }
   }
 </style>
