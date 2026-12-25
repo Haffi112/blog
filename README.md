@@ -86,7 +86,7 @@ blog/
 │  ├─ views/                   Page bodies, one per page, shared by both languages
 │  ├─ pages/                   File-based routes: thin wrappers around src/views/
 │  │  ├─ index.astro, about/, cv/, research/, group/, teaching/,
-│  │  │  publications/, simulations/, writing/
+│  │  │  publications/, lab/, models/, writing/
 │  │  ├─ is/                   The same routes in Icelandic
 │  │  ├─ [year]/[month]/[day]/[slug]/index.astro    Date-based blog post URLs
 │  │  ├─ og/                   Social cards (/og/<slug>.png, /og/default.png)

@@ -18,6 +18,9 @@ cv/data.typ
 old_cvs/
 personal_images/
 
+# Python caches (scripts/lab)
+__pycache__/
+
 # Playwright MCP scratch (visual-regression screenshots, etc.)
 .playwright-mcp/
 theme-*.png

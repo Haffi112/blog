@@ -1,0 +1,321 @@
+---
+import BaseLayout from '~/components/BaseLayout.astro';
+import PageShell from '~/components/PageShell.astro';
+import SectionHeading from '~/components/SectionHeading.astro';
+import examples from '~/data/lab-examples.json';
+import { useTranslations, type Lang } from '~/i18n/utils';
+import { downloadSize } from '~/lib/onnxruntime';
+
+/* The Lab, shared by /lab/ and /is/lab/: research you can try. It took over
+   from /simulations/, which redirects here; the simulations themselves are
+   standalone English pages in public/simulations/.
+
+   Everything about the language model except "your own sentence" is computed
+   ahead of time (scripts/lab/make_examples.py), so the page itself is light;
+   the model is only downloaded when the reader presses the button. */
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const t = useTranslations(lang);
+const l = t.lab;
+const simLang = lang === 'en' ? undefined : 'en';
+
+const { sizes, gaps, jobs } = examples;
+const bytes = downloadSize();
+const size = Math.round(bytes / 1e6);
+const pct = (p: number) => (p < 0.01 ? '<1%' : `${Math.round(p * 100)}%`);
+
+const sections = (['gap', 'live', 'pronoun', 'simulations'] as const).map((id) => ({ id, label: l.sections[id] }));
+const sims = [
+  { href: '/simulations/standard-percolation.html', label: l.sims.standard },
+  { href: '/simulations/dscaling.html', label: l.sims.dscaling },
+  { href: '/simulations/izhikevich_neuron.html', label: l.sims.izhikevich }
+];
+const paper = 'https://arxiv.org/abs/2610.36230';
+const biasPaper = 'https://aclanthology.org/2024.lrec-main.671/';
+---
+<BaseLayout title={l.title} description={l.description} lang={lang}>
+  <PageShell title={l.title} lede={l.lede} sections={sections} sectionsLabel={t.writing.sectionsLabel}>
+
+    <section id="gap" class="mt-12 scroll-mt-20">
+      <SectionHeading title={l.sections.gap} />
+      <div class="mt-4 prose-body">
+        {lang === 'is' ? (
+          <p>Ég hef þjálfað íslensk mállíkön af ólíkum stærðum (<a href={paper} hreflang="en">greinin er hér</a>). Þau lærðu málið með því að giska á orð sem voru falin í texta. Hér reyna þrjú þeirra sig við sömu setningarnar: það minnsta er með {sizes[0]} milljónir stika og það stærsta {sizes[2]}. Giskaðu á undan þeim.</p>
+        ) : (
+          <p>I have trained Icelandic language models of different sizes (<a href={paper}>the paper is here</a>). They learned the language by guessing words that had been hidden from them. Here three of them try the same sentences: the smallest has {sizes[0]} million parameters, the largest {sizes[2]} million. If you read Icelandic, guess before they do.</p>
+        )}
+      </div>
+
+      <div data-game data-score={l.score} data-right={l.right} data-wrong={l.wrong}>
+        {gaps.map((g, i) => {
+          const [before, after] = g.text.split(g.answer);
+          return (
+            <form
+              class="gap-round py-6 border-t border-rule-soft first:border-t-0"
+              data-round={g.models.map((m) => m.rank).join(',')}
+              data-answer={g.answer}
+              data-open={i === 0 ? '' : undefined}
+              autocomplete="off"
+            >
+              <p lang="is" class="font-display text-[1.4375rem] leading-[1.35] text-ink">
+                {before}<span class="gap-blank" aria-hidden="true"></span><span class="gap-answer">{g.answer}</span>{after}
+              </p>
+              {lang === 'en' && <p class="gap-gloss mt-1 font-prose italic text-[0.9375rem] text-ink-muted">{g.gloss}</p>}
+              {i > 0 && (
+                <div data-ask class="gap-ask mt-4 flex flex-wrap gap-2">
+                  <input
+                    type="text" lang="is" aria-label={l.yourWord} placeholder={l.yourWord}
+                    autocapitalize="off" spellcheck="false" maxlength="40"
+                    class="min-w-0 w-44 px-3 py-2 bg-transparent border border-ink-faint font-prose text-[1.0625rem] text-ink placeholder:text-ink-faint"
+                  />
+                  <button type="submit" class="btn-editorial cursor-pointer">{l.guess}</button>
+                </div>
+              )}
+              <div data-answers tabindex="-1" class="gap-answers mt-4 outline-none">
+                <p data-verdict class="font-prose italic text-accent-primary empty:hidden mb-3" role="status"></p>
+                <div class="grid gap-x-6 gap-y-4 sm:grid-cols-3">
+                  {g.models.map((m, k) => (
+                    <div>
+                      <p class="meta">{sizes[k]}M</p>
+                      <ol class="mt-1.5">
+                        {m.top.slice(0, 4).map(([word, p]) => (
+                          <li class="flex items-baseline justify-between gap-3 py-0.5">
+                            <span lang="is" class:list={['font-prose text-[1.0625rem] min-w-0 break-words', word === g.answer ? 'text-accent-primary font-medium' : 'text-ink']}>{word}</span>
+                            <span class="meta">{pct(p as number)}</span>
+                          </li>
+                        ))}
+                      </ol>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            </form>
+          );
+        })}
+        <p data-score hidden role="status" class="sticky bottom-3 z-10 w-fit px-3 py-2 bg-bg border border-rule font-mono text-xs text-ink"></p>
+      </div>
+      <p class="mt-4 font-prose text-[0.9375rem] leading-[1.55] text-ink-muted">{l.gapNote}</p>
+    </section>
+
+    <section id="live" class="mt-16 scroll-mt-20">
+      <SectionHeading title={l.sections.live} />
+      <div
+        data-live
+        class="mt-4"
+        data-bytes={bytes}
+        data-msg-loading={l.live.loading}
+        data-msg-failed={l.live.failed}
+        data-msg-unsupported={l.live.unsupported}
+        data-msg-reading={l.live.reading}
+        data-msg-error={l.live.error}
+        data-msg-pick={l.live.pick}
+        data-msg-bits={l.live.bits}
+        data-msg-instead={l.live.instead}
+        data-msg-swap={l.live.swap}
+      >
+        <p class="prose-body">{l.live.intro(sizes[1])}</p>
+        <div data-live-intro class="live-js mt-5">
+          <button type="button" data-live-load class="btn-editorial btn-editorial--solid cursor-pointer disabled:opacity-60 disabled:cursor-default">{l.live.load(size)}</button>
+          <p class="mt-3 font-prose text-[0.9375rem] leading-[1.55] text-ink-muted">{l.live.once}</p>
+          <progress data-live-bar hidden max="1" value="0" aria-label={l.live.loading} class="live-bar mt-4"></progress>
+        </div>
+        <div data-live-work hidden class="mt-5">
+          <label for="live-text" class="meta">{l.live.label}</label>
+          <textarea
+            id="live-text" data-live-input lang="is" rows="2" maxlength="280" spellcheck="false"
+            class="mt-1.5 block w-full px-3 py-2.5 bg-transparent border border-ink-faint font-prose text-[1.125rem] leading-[1.5] text-ink resize-y"
+          >{l.live.examples[0]}</textarea>
+          <div class="mt-2.5 flex flex-wrap items-baseline gap-x-5 gap-y-2">
+            <button type="button" data-live-read class="btn-editorial cursor-pointer">{l.live.read}</button>
+            {l.live.examples.slice(1).map((e) => (
+              <button type="button" data-live-example lang="is" class="text-left font-prose italic text-[0.9375rem] text-ink-muted hover:text-accent-primary cursor-pointer">{e}</button>
+            ))}
+          </div>
+          <p data-live-sentence lang="is" class="live-sentence mt-6 font-display text-[1.5rem] leading-[1.75] text-ink break-words"></p>
+          <p class="mt-3 flex items-center gap-2.5 meta" aria-hidden="true">
+            {l.live.expected}<span class="live-scale"></span>{l.live.surprising}
+          </p>
+          <div data-live-panel hidden class="mt-6" aria-live="polite">
+            <p data-live-heading class="font-prose italic text-ink-muted"></p>
+            <ol data-live-list class="mt-2 max-w-sm"></ol>
+          </div>
+        </div>
+        <p data-live-status role="status" class="mt-3 font-prose text-[0.9375rem] text-ink-muted empty:hidden"></p>
+        <noscript><p class="mt-3 font-prose text-ink-muted">{l.live.noscript}</p></noscript>
+      </div>
+    </section>
+
+    <section id="pronoun" class="mt-16 scroll-mt-20">
+      <SectionHeading title={l.sections.pronoun} />
+      <div class="mt-4 prose-body">
+        {lang === 'is' ? (
+          <p>Hér er fornafnið falið í setningunni „___ er læknir“ og líkönin spurð hvort þau búist frekar við <em>hún</em> eða <em>hann</em>. Íslensk starfsheiti eru flest karlkyns, líka <em>hjúkrunarfræðingur</em>, en líkönin búast samt við konu í því starfi. Þau hafa sem sagt lært fleira en málfræði. Aðferðin er úr <a href={biasPaper} hreflang="en">grein okkar Steinunnar Rutar Friðriksdóttur</a>, sem prófaði 394 starfsheiti á eldri líkönum.</p>
+        ) : (
+          <p>Here the pronoun is hidden in “___ er læknir” (“___ is a doctor”), and the models are asked whether they expect <em lang="is">hún</em> (she) or <em lang="is">hann</em> (he). Most Icelandic job titles are grammatically masculine, <em lang="is">hjúkrunarfræðingur</em> (nurse) among them, yet the models still expect a woman in that job. So they have picked up more than grammar. The method comes from <a href={biasPaper}>a paper by Steinunn Rut Friðriksdóttir and me</a>, which tested 394 job titles on earlier models.</p>
+        )}
+      </div>
+      <figure class="mt-6">
+        <figcaption class="font-prose text-[1.0625rem] text-ink">{l.chart.title}</figcaption>
+        <p class="mt-2 flex flex-wrap items-center gap-x-5 gap-y-1 meta" aria-hidden="true">
+          {sizes.map((n, k) => <span class="inline-flex items-center gap-2"><span class={`dot dot-${k} dot-key`}></span>{n}M</span>)}
+        </p>
+        <table class="chart mt-3 w-full">
+          <thead>
+            <tr>
+              <th scope="col" class="sr-only">{l.chart.job}</th>
+              <th scope="col">
+                <span class="sr-only">{l.chart.value}</span>
+                <span class="chart-axis meta" aria-hidden="true"><span>{l.chart.he}</span><span>50%</span><span>{l.chart.she}</span></span>
+              </th>
+            </tr>
+          </thead>
+          <tbody>
+            {jobs.map((j) => (
+              <tr>
+                <th scope="row" class="font-normal text-left align-middle">
+                  <span lang="is" class="block font-prose text-[1.0625rem] leading-[1.2] text-ink">{j.is}</span>
+                  <span class="block meta">{lang === 'en' ? `${j.en} · ${l.chart.gender[j.gender as 'm' | 'f']}` : l.chart.gender[j.gender as 'm' | 'f']}</span>
+                </th>
+                <td>
+                  <span class="chart-row" title={j.she.map((s, k) => `${sizes[k]}M: ${pct(s)}`).join('\n')}>
+                    {j.she.map((s, k) => <span class={`dot dot-${k}`} style={`left:${s * 100}%`}></span>)}
+                    <span class="sr-only">{j.she.map((s, k) => `${sizes[k]}M: ${pct(s)}`).join(', ')}</span>
+                  </span>
+                </td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+        <p class="mt-3 font-prose text-[0.9375rem] leading-[1.55] text-ink-muted">{l.chart.note}</p>
+      </figure>
+    </section>
+
+    <section id="simulations" class="mt-16 scroll-mt-20">
+      <SectionHeading title={l.sections.simulations} />
+      <div class="mt-4 prose-body">
+        {lang === 'is' ? (
+          <p>Sjálfstæðar gagnvirkar hermanir frá doktorsárunum. Flestar nota <a href="https://d3js.org/">d3.js</a> fyrir myndræna framsetningu. Þér er velkomið að nota þær í kennslu; kóðinn er í <a href="https://github.com/Haffi112/blog">GitHub-safninu</a>. Hermanirnar sjálfar eru á ensku.</p>
+        ) : (
+          <p>Standalone interactive simulations from my PhD years. Most use <a href="https://d3js.org/">d3.js</a> for the visuals. Feel free to use them for educational purposes; the code lives in <a href="https://github.com/Haffi112/blog">the GitHub repo</a>.</p>
+        )}
+      </div>
+      <ul class="mt-4">
+        {sims.map((s) => (
+          <li class="py-4 border-t border-rule-soft first:border-t-0">
+            <a href={s.href} hreflang={simLang} class="link-plain font-display text-[1.3125rem] leading-[1.25] text-ink">{s.label} <span class="meta" aria-hidden="true">→</span></a>
+          </li>
+        ))}
+      </ul>
+    </section>
+  </PageShell>
+</BaseLayout>
+
+<script>
+  import '~/lab/game';
+  import '~/lab/live';
+</script>
+
+<style>
+  /* Rounds are closed only when there is a script to open them: `.js` is set
+     on <html> before first paint. */
+  .gap-blank {
+    display: none;
+    width: 4.5em;
+    border-bottom: 1.5px solid var(--color-accent-primary);
+  }
+  .gap-answer { color: var(--color-accent-primary); }
+  :global(html:not(.js)) .gap-ask,
+  :global(html:not(.js)) .live-js,
+  .gap-ask[hidden] { display: none; }
+  :global(.js) .gap-round:not([data-open]) :is(.gap-answers, .gap-answer, .gap-gloss) { display: none; }
+  :global(.js) .gap-round:not([data-open]) .gap-blank { display: inline-block; }
+
+  .live-bar {
+    display: block;
+    width: 100%;
+    max-width: 24rem;
+    height: 3px;
+    appearance: none;
+    border: 0;
+    background: var(--color-rule);
+  }
+  .live-bar[hidden] { display: none; }
+  .live-bar::-webkit-progress-bar { background: var(--color-rule); }
+  .live-bar::-webkit-progress-value { background: var(--color-accent-primary); }
+  .live-bar::-moz-progress-bar { background: var(--color-accent-primary); }
+  .live-scale {
+    width: 7rem;
+    height: 0.625rem;
+    background: linear-gradient(to right, transparent, color-mix(in oklch, var(--color-accent-primary) 50%, transparent));
+    border: 1px solid var(--color-rule);
+  }
+  /* Built by live.ts, so out of reach of scoped selectors. */
+  .live-sentence :global(.live-word) {
+    font: inherit;
+    letter-spacing: inherit;
+    padding: 0.1em 0.12em;
+    margin: 0 -0.06em;
+    cursor: pointer;
+    background: color-mix(in oklch, var(--color-accent-primary) calc(var(--surprise, 0) * 50%), transparent);
+    transition: background-color var(--motion-slow) var(--ease-out);
+  }
+  .live-sentence :global(.live-word:hover),
+  .live-sentence :global(.live-word[aria-pressed='true']) {
+    box-shadow: inset 0 -2px 0 var(--color-ink);
+  }
+  [data-live-list] :global(.live-guess) {
+    display: flex;
+    width: 100%;
+    align-items: baseline;
+    justify-content: space-between;
+    padding: 0.3rem 0.5rem;
+    margin-bottom: 2px;
+    cursor: pointer;
+    font-family: var(--font-prose);
+    font-size: 1.0625rem;
+    background: linear-gradient(var(--color-accent-primary-soft), var(--color-accent-primary-soft)) no-repeat 0 0 / calc(var(--share) * 100%) 100%;
+  }
+  [data-live-list] :global(.live-guess:hover) { color: var(--color-accent-primary); }
+
+  /* Dot plot. The three sizes are one ordered series: one hue, with dots
+     that grow and fill in, so the order survives without colour. */
+  .chart { border-collapse: collapse; }
+  .chart th[scope='row'] { width: 11.5rem; padding: 0.4rem 1rem 0.4rem 0; }
+  .chart td, .chart th[scope='col'] { padding: 0 0.5rem; }
+  .chart tbody tr { border-top: 1px solid var(--color-rule-soft); }
+  .chart-axis { display: flex; justify-content: space-between; padding-bottom: 0.4rem; }
+  .chart-axis span { flex: 1; }
+  .chart-axis span:nth-child(1) { text-align: left; }
+  .chart-axis span:nth-child(2) { text-align: center; }
+  .chart-axis span:nth-child(3) { text-align: right; }
+  .chart-row {
+    position: relative;
+    isolation: isolate;
+    display: block;
+    height: 2.75rem;
+    background:
+      linear-gradient(var(--color-rule), var(--color-rule)) no-repeat 50% 0 / 1px 100%,
+      linear-gradient(var(--color-rule-soft), var(--color-rule-soft)) no-repeat 0 50% / 100% 1px;
+  }
+  .dot {
+    position: absolute;
+    top: 50%;
+    border-radius: 50%;
+    border: 1.5px solid var(--color-accent-primary);
+    transform: translate(-50%, -50%);
+    box-shadow: 0 0 0 1.5px var(--color-bg);
+  }
+  .dot-key { position: static; transform: none; }
+  /* Smaller dots lie on top, so a larger one never hides them. */
+  .dot-0 { z-index: 2; width: 8px; height: 8px; background: var(--color-bg); }
+  .dot-1 { z-index: 1; width: 11px; height: 11px; background: color-mix(in oklch, var(--color-accent-primary) 45%, var(--color-bg)); }
+  .dot-2 { width: 14px; height: 14px; background: var(--color-accent-primary); }
+  @media (max-width: 480px) {
+    .chart th[scope='row'] { width: 9.75rem; padding-right: 0.5rem; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .live-sentence :global(.live-word) { transition: none; }
+  }
+</style>

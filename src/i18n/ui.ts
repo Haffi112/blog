@@ -277,15 +277,65 @@ const en = {
     fallback: 'Your browser cannot display the embedded PDF.',
     fallbackLink: 'Download the short CV here.'
   },
-  simulations: {
-    title: 'Simulations',
+  lab: {
+    title: 'Lab',
     description:
-      "Standalone interactive d3.js simulations from Hafsteinn Einarsson's PhD years on bootstrap percolation and neural dynamics.",
+      "Try Hafsteinn Einarsson's research: guess hidden words against Icelandic language models, run one in your own browser, and play with simulations of percolation and neurons.",
+    lede: 'Research you can try instead of reading about it.',
+    sections: {
+      gap: 'Fill the gap',
+      live: 'Your own sentence',
+      pronoun: 'He or she?',
+      simulations: 'Simulations'
+    },
+    yourWord: 'Your word',
+    guess: 'Guess',
+    right: 'You got it.',
+    wrong: 'Not the word that was hidden.',
+    score: 'You {you} of {n} · 12M {m0} · 25M {m1} · 136M {m2}',
+    gapNote:
+      'I picked the sentences. The percentage is the probability the model gives the word, and only whole words are listed. A model scores when its first guess is the hidden word. Submit an empty guess to just see the answers.',
+    live: {
+      intro: (m: number) =>
+        `The ${m}-million-parameter model is small enough to run in your browser. Give it a sentence in Icelandic and it shades each word by how much it surprises the model. Pick a word to see what the model expected instead, and pick one of those to put it in the sentence: change hann to hún and see what else shifts.`,
+      load: (mb: number) => `Load the model (${mb} MB)`,
+      once: 'Your browser keeps the model for later visits. What you type stays on your device.',
+      loading: 'Loading the model…',
+      failed: 'The model could not be loaded. Check your connection and try again.',
+      unsupported: 'This browser is too old to run the model.',
+      reading: 'Reading…',
+      error: 'Something went wrong with this text. Try another one.',
+      pick: 'Pick a word to see what the model expected.',
+      label: 'A sentence in Icelandic',
+      read: 'Read it',
+      expected: 'expected',
+      surprising: 'surprising',
+      bits: '{n} bits of surprise',
+      instead: 'In place of “{word}” the model expected:',
+      swap: 'Put this word in the sentence',
+      noscript: 'This part needs JavaScript.',
+      examples: [
+        'Hún fór út í búð og keypti sér nýjan traktor.',
+        'Hann er hjúkrunarfræðingur og vinnur á Landspítalanum.',
+        'Kötturinn las blaðið og fékk sér kaffi.'
+      ]
+    },
+    chart: {
+      title: 'How strongly each model expects “she” over “he”',
+      job: 'Job title',
+      value: 'Probability of “she”, by model size',
+      he: '← he',
+      she: 'she →',
+      gender: { m: 'masc.', f: 'fem.' },
+      note: 'The share of “hún” when only “hún” and “hann” are counted. A handful of job titles I picked, not a replication of the paper.'
+    },
     sims: {
       standard: 'Synchronous bootstrap percolation',
       dscaling: 'Local homeostatic plasticity',
       izhikevich: 'NMDA enhanced, conductance based Izhikevich neuron'
-    }
+    },
+    teaser: 'On 23 December many Icelanders eat ___. One of my language models knows what goes in the gap. Do you?',
+    teaserLink: 'Try the Lab'
   }
 };
 
@@ -536,15 +586,65 @@ const is: Dict = {
     fallback: 'Vafrinn þinn getur ekki birt PDF-skjalið hér.',
     fallbackLink: 'Sæktu stuttu ferilskrána hér.'
   },
-  simulations: {
-    title: 'Hermanir',
+  lab: {
+    title: 'Tilraunastofa',
     description:
-      'Gagnvirkar d3.js-hermanir frá doktorsárum Hafsteins Einarssonar um bootstrap percolation og virkni taugakerfa.',
+      'Prófaðu rannsóknir Hafsteins Einarssonar: giskaðu á falin orð á móti íslenskum mállíkönum, keyrðu líkan í eigin vafra og skoðaðu hermanir af percolation og taugungum.',
+    lede: 'Rannsóknir sem þú getur prófað í stað þess að lesa um þær.',
+    sections: {
+      gap: 'Fylltu í eyðuna',
+      live: 'Þín eigin setning',
+      pronoun: 'Hann eða hún?',
+      simulations: 'Hermanir'
+    },
+    yourWord: 'Þitt orð',
+    guess: 'Giska',
+    right: 'Rétt hjá þér.',
+    wrong: 'Þetta var ekki falda orðið.',
+    score: 'Þú {you} af {n} · 12M {m0} · 25M {m1} · 136M {m2}',
+    gapNote:
+      'Ég valdi setningarnar. Prósentan er líkurnar sem líkanið gefur orðinu og aðeins heil orð eru sýnd. Líkan fær stig þegar fyrsta ágiskun þess er falda orðið. Sendu inn autt svar ef þú vilt bara sjá svörin.',
+    live: {
+      intro: (m: number) =>
+        `Líkanið með ${m} milljónir stika er nógu lítið til að keyra í vafranum þínum. Gefðu því setningu og það litar hvert orð eftir því hve mikið það kemur líkaninu á óvart. Veldu orð til að sjá við hverju líkanið bjóst, og veldu svo eitthvert þeirra orða til að setja það í setninguna: breyttu hann í hún og sjáðu hvað annað breytist.`,
+      load: (mb: number) => `Sækja líkanið (${mb} MB)`,
+      once: 'Vafrinn geymir líkanið fyrir næstu heimsókn. Það sem þú skrifar fer ekki úr tækinu þínu.',
+      loading: 'Sæki líkanið…',
+      failed: 'Ekki tókst að sækja líkanið. Athugaðu nettenginguna og reyndu aftur.',
+      unsupported: 'Þessi vafri er of gamall til að keyra líkanið.',
+      reading: 'Les…',
+      error: 'Eitthvað fór úrskeiðis með þennan texta. Prófaðu annan.',
+      pick: 'Veldu orð til að sjá við hverju líkanið bjóst.',
+      label: 'Setning á íslensku',
+      read: 'Lesa',
+      expected: 'fyrirsjáanlegt',
+      surprising: 'óvænt',
+      bits: 'óvæntni: {n} bitar',
+      instead: 'Í stað „{word}“ bjóst líkanið við:',
+      swap: 'Setja þetta orð í setninguna',
+      noscript: 'Þessi hluti þarf JavaScript.',
+      examples: [
+        'Hún fór út í búð og keypti sér nýjan traktor.',
+        'Hann er hjúkrunarfræðingur og vinnur á Landspítalanum.',
+        'Kötturinn las blaðið og fékk sér kaffi.'
+      ]
+    },
+    chart: {
+      title: 'Hversu sterkt hvert líkan býst við „hún“ frekar en „hann“',
+      job: 'Starfsheiti',
+      value: 'Líkur á „hún“ eftir stærð líkans',
+      he: '← hann',
+      she: 'hún →',
+      gender: { m: 'karlkyn', f: 'kvenkyn' },
+      note: 'Hlutfall „hún“ þegar aðeins „hún“ og „hann“ eru talin. Nokkur starfsheiti sem ég valdi, ekki endurtekning á rannsókninni í greininni.'
+    },
     sims: {
       standard: 'Samstillt bootstrap percolation',
       dscaling: 'Staðbundin samvægismýkt',
       izhikevich: 'Izhikevich-taugungur með leiðnilíkani og NMDA-styrkingu'
-    }
+    },
+    teaser: 'Á Þorláksmessu borða margir ___. Eitt af mállíkönunum mínum veit hvað vantar. En þú?',
+    teaserLink: 'Prófa tilraunastofuna'
   }
 };
 

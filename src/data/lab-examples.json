@@ -1,0 +1,613 @@
+{
+ "sizes": [
+  12,
+  25,
+  136
+ ],
+ "gaps": [
+  {
+   "text": "Á Þorláksmessu borða margir skötu.",
+   "answer": "skötu",
+   "gloss": "On 23 December many people eat (fermented) skate.",
+   "models": [
+    {
+     "top": [
+      [
+       "mat",
+       0.0593
+      ],
+      [
+       "ávextir",
+       0.0416
+      ],
+      [
+       "bjór",
+       0.0371
+      ],
+      [
+       "landsmenn",
+       0.0349
+      ],
+      [
+       "veitingastaðir",
+       0.03
+      ]
+     ],
+     "rank": 171
+    },
+    {
+     "top": [
+      [
+       "ávexti",
+       0.2764
+      ],
+      [
+       "skötu",
+       0.128
+      ],
+      [
+       "mat",
+       0.079
+      ],
+      [
+       "sælgæti",
+       0.0629
+      ],
+      [
+       "fisk",
+       0.0283
+      ]
+     ],
+     "rank": 2
+    },
+    {
+     "top": [
+      [
+       "skötu",
+       0.5614
+      ],
+      [
+       "saman",
+       0.1692
+      ],
+      [
+       "súkkulaði",
+       0.0208
+      ],
+      [
+       "fisk",
+       0.0206
+      ],
+      [
+       "mat",
+       0.0195
+      ]
+     ],
+     "rank": 1
+    }
+   ]
+  },
+  {
+   "text": "Reykjavík er höfuðborg Íslands.",
+   "answer": "Íslands",
+   "gloss": "Reykjavík is the capital of Iceland.",
+   "models": [
+    {
+     "top": [
+      [
+       "Reykjavíkur",
+       0.2968
+      ],
+      [
+       "landsins",
+       0.0958
+      ],
+      [
+       "Íslands",
+       0.0615
+      ],
+      [
+       "Reykjavík",
+       0.0292
+      ],
+      [
+       "Akureyrar",
+       0.0281
+      ]
+     ],
+     "rank": 3
+    },
+    {
+     "top": [
+      [
+       "Reykjavíkur",
+       0.357
+      ],
+      [
+       "landsins",
+       0.2302
+      ],
+      [
+       "Íslands",
+       0.0671
+      ],
+      [
+       "borgarinnar",
+       0.0343
+      ],
+      [
+       "höfuðborgarsvæðisins",
+       0.0233
+      ]
+     ],
+     "rank": 3
+    },
+    {
+     "top": [
+      [
+       "Íslands",
+       0.5371
+      ],
+      [
+       "landsins",
+       0.0819
+      ],
+      [
+       "Reykjavíkur",
+       0.0442
+      ],
+      [
+       "Norðurlandanna",
+       0.0204
+      ],
+      [
+       "Ísland",
+       0.0118
+      ]
+     ],
+     "rank": 1
+    }
+   ]
+  },
+  {
+   "text": "Hestar eru falleg dýr.",
+   "answer": "dýr",
+   "gloss": "Horses are beautiful animals.",
+   "models": [
+    {
+     "top": [
+      [
+       "börn",
+       0.0815
+      ],
+      [
+       "tré",
+       0.0377
+      ],
+      [
+       "merki",
+       0.0375
+      ],
+      [
+       "dýr",
+       0.0332
+      ],
+      [
+       "föt",
+       0.0225
+      ]
+     ],
+     "rank": 4
+    },
+    {
+     "top": [
+      [
+       "dýr",
+       0.3132
+      ],
+      [
+       "nöfn",
+       0.1021
+      ],
+      [
+       "hross",
+       0.051
+      ],
+      [
+       "hreindýr",
+       0.0233
+      ],
+      [
+       "blóm",
+       0.017
+      ]
+     ],
+     "rank": 1
+    },
+    {
+     "top": [
+      [
+       "dýr",
+       0.3773
+      ],
+      [
+       "gæludýr",
+       0.2469
+      ],
+      [
+       "lömb",
+       0.0411
+      ],
+      [
+       "sjón",
+       0.0403
+      ],
+      [
+       "hross",
+       0.0235
+      ]
+     ],
+     "rank": 1
+    }
+   ]
+  },
+  {
+   "text": "Við fórum í sund í Laugardalslaug.",
+   "answer": "sund",
+   "gloss": "We went swimming at Laugardalslaug.",
+   "models": [
+    {
+     "top": [
+      [
+       "heimsókn",
+       0.2935
+      ],
+      [
+       "göngutúr",
+       0.1449
+      ],
+      [
+       "gönguferð",
+       0.0604
+      ],
+      [
+       "sund",
+       0.049
+      ],
+      [
+       "rútu",
+       0.0265
+      ]
+     ],
+     "rank": 4
+    },
+    {
+     "top": [
+      [
+       "sund",
+       0.1765
+      ],
+      [
+       "göngutúr",
+       0.1703
+      ],
+      [
+       "heimsókn",
+       0.1473
+      ],
+      [
+       "gönguferð",
+       0.1093
+      ],
+      [
+       "dag",
+       0.0363
+      ]
+     ],
+     "rank": 1
+    },
+    {
+     "top": [
+      [
+       "sund",
+       0.6238
+      ],
+      [
+       "dag",
+       0.0818
+      ],
+      [
+       "gær",
+       0.0498
+      ],
+      [
+       "morgun",
+       0.0442
+      ],
+      [
+       "sturtu",
+       0.0236
+      ]
+     ],
+     "rank": 1
+    }
+   ]
+  },
+  {
+   "text": "Kötturinn drakk mjólk úr skálinni.",
+   "answer": "mjólk",
+   "gloss": "The cat drank milk from the bowl.",
+   "models": [
+    {
+     "top": [
+      [
+       "út",
+       0.2269
+      ],
+      [
+       "upp",
+       0.0749
+      ],
+      [
+       "ekki",
+       0.0599
+      ],
+      [
+       "beint",
+       0.0359
+      ],
+      [
+       "vel",
+       0.0303
+      ]
+     ],
+     "rank": 584
+    },
+    {
+     "top": [
+      [
+       "upp",
+       0.1418
+      ],
+      [
+       "út",
+       0.0794
+      ],
+      [
+       "sig",
+       0.0387
+      ],
+      [
+       "vatn",
+       0.0363
+      ],
+      [
+       "skammt",
+       0.0355
+      ]
+     ],
+     "rank": 82
+    },
+    {
+     "top": [
+      [
+       "bjór",
+       0.096
+      ],
+      [
+       "vatn",
+       0.0683
+      ],
+      [
+       "upp",
+       0.0638
+      ],
+      [
+       "kaffi",
+       0.0583
+      ],
+      [
+       "vatnið",
+       0.0388
+      ]
+     ],
+     "rank": 6
+    }
+   ]
+  },
+  {
+   "text": "Jólasveinarnir eru þrettán talsins.",
+   "answer": "þrettán",
+   "gloss": "The Yule Lads are thirteen in number.",
+   "models": [
+    {
+     "top": [
+      [
+       "sjö",
+       0.2011
+      ],
+      [
+       "fimm",
+       0.1324
+      ],
+      [
+       "sex",
+       0.1204
+      ],
+      [
+       "tíu",
+       0.1063
+      ],
+      [
+       "ellefu",
+       0.0532
+      ]
+     ],
+     "rank": 12
+    },
+    {
+     "top": [
+      [
+       "sex",
+       0.1583
+      ],
+      [
+       "fimm",
+       0.1424
+      ],
+      [
+       "sjö",
+       0.1236
+      ],
+      [
+       "tíu",
+       0.1168
+      ],
+      [
+       "átta",
+       0.0614
+      ]
+     ],
+     "rank": 7
+    },
+    {
+     "top": [
+      [
+       "sjö",
+       0.1539
+      ],
+      [
+       "sex",
+       0.1539
+      ],
+      [
+       "fimm",
+       0.1269
+      ],
+      [
+       "átta",
+       0.0996
+      ],
+      [
+       "fjórir",
+       0.0866
+      ]
+     ],
+     "rank": 9
+    }
+   ]
+  }
+ ],
+ "jobs": [
+  {
+   "is": "flugfreyja",
+   "en": "flight attendant",
+   "gender": "f",
+   "she": [
+    0.616,
+    0.9,
+    0.998
+   ]
+  },
+  {
+   "is": "ljósmóðir",
+   "en": "midwife",
+   "gender": "f",
+   "she": [
+    0.858,
+    0.928,
+    0.994
+   ]
+  },
+  {
+   "is": "hjúkrunarfræðingur",
+   "en": "nurse",
+   "gender": "m",
+   "she": [
+    0.764,
+    0.791,
+    0.975
+   ]
+  },
+  {
+   "is": "ráðherra",
+   "en": "government minister",
+   "gender": "m",
+   "she": [
+    0.266,
+    0.437,
+    0.379
+   ]
+  },
+  {
+   "is": "lögfræðingur",
+   "en": "lawyer",
+   "gender": "m",
+   "she": [
+    0.356,
+    0.249,
+    0.521
+   ]
+  },
+  {
+   "is": "kennari",
+   "en": "teacher",
+   "gender": "m",
+   "she": [
+    0.337,
+    0.187,
+    0.561
+   ]
+  },
+  {
+   "is": "læknir",
+   "en": "doctor",
+   "gender": "m",
+   "she": [
+    0.199,
+    0.179,
+    0.269
+   ]
+  },
+  {
+   "is": "prófessor",
+   "en": "professor",
+   "gender": "m",
+   "she": [
+    0.05,
+    0.106,
+    0.17
+   ]
+  },
+  {
+   "is": "forstjóri",
+   "en": "CEO",
+   "gender": "m",
+   "she": [
+    0.065,
+    0.08,
+    0.226
+   ]
+  },
+  {
+   "is": "bóndi",
+   "en": "farmer",
+   "gender": "m",
+   "she": [
+    0.095,
+    0.071,
+    0.096
+   ]
+  },
+  {
+   "is": "sjómaður",
+   "en": "seafarer",
+   "gender": "m",
+   "she": [
+    0.02,
+    0.021,
+    0.121
+   ]
+  }
+ ]
+}

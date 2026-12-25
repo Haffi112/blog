@@ -20,7 +20,7 @@ export const translatedRoutes = [
   '/writing/',
   '/about/',
   '/cv/',
-  '/simulations/'
+  '/lab/'
 ] as const;
 
 const translated = new Set<string>(translatedRoutes);

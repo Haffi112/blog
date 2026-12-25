@@ -54,8 +54,8 @@ const cvLang = lang === 'en' ? undefined : 'en';
   <!-- Front page. From lg it is two independent columns (main: lead and
        stream; side: about and selected publications), so neither waits for
        the other's height. On small screens the column wrappers dissolve
-       (display: contents) and the four blocks are ordered lead, about,
-       stream, selected. -->
+       (display: contents) and the five blocks are ordered lead,
+       about, stream, lab, selected. -->
   <div class="front max-w-page mx-auto px-6 pt-10 pb-14 md:pt-14" data-reveal>
     <div class="front-col">
     {lead && (
@@ -131,6 +131,12 @@ const cvLang = lang === 'en' ? undefined : 'en';
       </ul>
     </aside>
 
+    <aside class="front-lab border-y border-rule py-5" aria-label={t.lab.title}>
+      <p class="font-mono text-[0.6875rem] uppercase tracking-[0.1em] leading-none text-accent-primary">{t.lab.title}</p>
+      <p class="mt-3 font-display text-[1.25rem] leading-[1.35] text-ink text-pretty">{t.lab.teaser}</p>
+      <p class="mt-3"><a href={localizePath('/lab/', lang)} class="link-plain font-mono text-xs text-ink">{t.lab.teaserLink} →</a></p>
+    </aside>
+
     <aside class="front-selected">
       <SectionHeading
         title={t.home.selected}
@@ -168,7 +174,8 @@ const cvLang = lang === 'en' ? undefined : 'en';
   .front-lead { order: 1; }
   .front-about { order: 2; }
   .front-stream { order: 3; }
-  .front-selected { order: 4; }
+  .front-lab { order: 4; }
+  .front-selected { order: 5; }
 
   @media (min-width: 1024px) {
     .front {

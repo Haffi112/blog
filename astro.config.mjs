@@ -53,7 +53,11 @@ export default defineConfig({
   // One entry: '/blog' and '/blog/' normalise to the same route, and
   // listing both is a route collision (a hard error in newer Astro).
   redirects: {
-    '/blog': '/writing/'
+    '/blog': '/writing/',
+    // The simulations index became the last section of the Lab. The
+    // simulations themselves (public/simulations/*.html) have not moved.
+    '/simulations': '/lab/#simulations',
+    '/is/simulations': '/is/lab/#simulations'
   },
   integrations: [
     // expressive-code must come before mdx() so it pre-processes fenced
