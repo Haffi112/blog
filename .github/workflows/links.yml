@@ -30,6 +30,8 @@ jobs:
       - name: Build site
         run: npm run parse-bib && npx astro build
 
+      # Publishers refuse automated visitors, so a DOI is looked up in doi.org's
+      # own registry instead of followed: 200 if it exists, 404 if it does not.
       - name: Check links
         uses: lycheeverse/lychee-action@v2
         with:
@@ -39,5 +41,6 @@ jobs:
             --max-concurrency 8
             --max-retries 3
             --timeout 30
+            --remap 'https://doi.org/(10\..*) https://doi.org/api/handles/$1'
             --root-dir ${{ github.workspace }}/dist
             './dist/**/*.html'

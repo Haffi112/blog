@@ -7,6 +7,9 @@
 ^https?://(www\.)?tiktok\.com/
 ^https?://scholar\.google\.com/
 ^https?://(www\.)?boardgamegeek\.com/
+# The playlist player answers 404 to the checker, and 200 to everyone else even
+# for a playlist that does not exist, so its status says nothing.
+^https?://www\.youtube-nocookie\.com/embed/videoseries
 # The live site itself: canonical and social-card URLs point at pages that
 # only exist after the next deploy.
 ^https?://hafst1\.is/
