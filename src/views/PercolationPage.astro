@@ -1,0 +1,78 @@
+---
+import SimPage from '~/components/SimPage.astro';
+import SimSlider from '~/components/SimSlider.astro';
+import { localizePath, useTranslations, type Lang } from '~/i18n/utils';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const t = useTranslations(lang);
+const l = t.lab.sims.percolation;
+const inhibition = localizePath('/2016/04/25/percolation-with-inhibition/', lang);
+const first = localizePath('/2016/03/27/bootstrap-percolation/', lang);
+---
+<SimPage lang={lang} id="percolation">
+  <p slot="lede">{l.blurb}</p>
+  <Fragment slot="stage">
+    <div class="sim-panel"><canvas data-net role="img" aria-label={l.alt} style="height:clamp(22rem,62vh,36rem);touch-action:manipulation"></canvas></div>
+    <p class="sim-key mt-3" aria-hidden="true">
+      <span><svg width="14" height="14"><circle cx="7" cy="7" r="5.5" fill="none" stroke="var(--color-ink-faint)" stroke-width="1.3" /></svg>{l.key.plus}</span>
+      <span><svg width="14" height="14"><rect x="2" y="2" width="10" height="10" fill="none" stroke="var(--color-ink-faint)" stroke-width="1.3" /></svg>{l.key.minus}</span>
+      <span><svg width="30" height="14"><circle cx="7" cy="7" r="5.5" fill="var(--color-accent-primary)" /><rect x="18" y="2" width="10" height="10" fill="var(--color-info)" /></svg>{l.key.active}</span>
+      <span><svg width="16" height="16"><path d="M8 1.5a6.5 6.5 0 0 1 0 13" fill="none" stroke="var(--color-accent-primary)" stroke-width="2" /></svg>{l.key.charge}</span>
+    </p>
+  </Fragment>
+  <div slot="controls" data-ui data-decimal={t.perc.decimal} data-strings={JSON.stringify({ ...l.strings, run: l.run, pause: l.pause, x: l.x })}>
+    <p data-status role="status" class="sim-status"></p>
+    <div class="sim-buttons mt-4">
+      <button type="button" data-run class="btn-editorial btn-editorial--solid">{l.run}</button>
+      <button type="button" data-next class="btn-editorial">{l.next}</button>
+      <button type="button" data-start class="btn-editorial">{l.start}</button>
+      <button type="button" data-graph class="btn-editorial">{l.graph}</button>
+    </div>
+    <div class="mt-6 grid gap-3">
+      <SimSlider p="start" label={l.chance} min={0} max={0.5} step={0.01} value={0.08} />
+      <SimSlider p="threshold" label={l.threshold} min={1} max={5} value={2} />
+      <SimSlider p="degree" label={l.degree} min={1} max={15} value={6} />
+      <SimSlider p="plus" label={l.plus} min={10} max={90} step={5} value={60} />
+      <SimSlider p="minus" label={l.minus} min={0} max={60} step={5} value={15} />
+    </div>
+  </div>
+  <Fragment slot="how">
+    {lang === 'is' ? (
+      <>
+        <p>Hver hringur er örvandi fruma og hver ferningur hamlandi. Í hverri umferð senda þær frumur sem voru að kvikna boð til allra nágranna sinna. Örvandi boð telja einn plús og hamlandi einn mínus. Þegar summan nær þröskuldinum kviknar fruman og helst virk eftir það.</p>
+        <p>Myndin hér fyrir neðan keyrir sömu stillingar á hundruðum slembinna neta. Hver punktur er eitt net og línan er meðaltalið. Rétt undir ákveðnum mörkum deyr nánast allt út en rétt fyrir ofan þau kviknar nánast allt. Þess vegna liggja punktarnir annaðhvort neðst eða efst en sjaldan þar á milli.</p>
+      </>
+    ) : (
+      <>
+        <p>Each circle is an excitatory cell and each square an inhibitory one. In every round, the cells that have just switched on send a signal to all their neighbours. An excitatory signal counts plus one and an inhibitory signal minus one. When the sum reaches the threshold the cell switches on, and it stays on.</p>
+        <p>The chart below runs the same settings on hundreds of random networks. Each dot is one network and the line is the average. Just below a certain point almost everything dies out, and just above it almost everything switches on. That is why the dots lie either at the bottom or at the top and rarely in between.</p>
+      </>
+    )}
+    <figure>
+      <figcaption class="meta" style="text-align:left;border:0;padding:0;margin:0 0 .5rem;max-width:none;font-style:normal">{l.curve}: {l.y}</figcaption>
+      <canvas data-curve role="img" aria-label={l.curveAlt} style="height:17rem;display:block;width:100%"></canvas>
+    </figure>
+  </Fragment>
+  <Fragment slot="try">
+    {lang === 'is' ? (
+      <ol>
+        <li><div>Ýttu nokkrum sinnum á Ný byrjun og Keyra án þess að breyta neinu. Sömu stillingar enda stundum í næstum engu og stundum í næstum öllu.</div></li>
+        <li><div>Hækkaðu þröskuldinn úr 2 í 3. Nú þarf miklu fleiri virkar frumur í byrjun.</div></li>
+        <li><div>Fjölgaðu hamlandi frumunum í 60. Skilin verða óskýrari og hluti netsins kviknar aldrei.</div></li>
+        <li><div>Settu líkurnar á að byrja virk á 0 og veldu upphafsfrumurnar með því að smella á þær. Hversu fáar duga til að kveikja á öllu netinu?</div></li>
+      </ol>
+      <p class="mt-6">Ég skrifaði um þetta líkan árið 2016, fyrst <a href={first}>án hömlunar</a> og svo <a href={inhibition}>með henni</a>.</p>
+    ) : (
+      <ol>
+        <li><div>Press New start and Run a few times without changing anything. The same settings sometimes end in almost nothing and sometimes in almost everything.</div></li>
+        <li><div>Raise the threshold from 2 to 3. Now it takes many more active cells at the start.</div></li>
+        <li><div>Raise the number of inhibitory cells to 60. The divide gets blurry, and part of the network never switches on.</div></li>
+        <li><div>Set the chance of starting active to 0 and pick the cells yourself by clicking them. How few can you get away with and still switch on the whole network?</div></li>
+      </ol>
+      <p class="mt-6">I wrote about this model in 2016, first <a href={first}>without inhibition</a> and then <a href={inhibition}>with it</a>.</p>
+    )}
+  </Fragment>
+</SimPage>
+<script>
+  import '~/lab/sim/percolation-ui';
+</script>

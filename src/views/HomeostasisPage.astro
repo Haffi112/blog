@@ -1,0 +1,75 @@
+---
+import SimPage from '~/components/SimPage.astro';
+import SimSlider from '~/components/SimSlider.astro';
+import { useTranslations, type Lang } from '~/i18n/utils';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const t = useTranslations(lang);
+const l = t.lab.sims.homeostasis;
+---
+<SimPage lang={lang} id="homeostasis">
+  <p slot="lede">{l.blurb}</p>
+  <Fragment slot="stage">
+    <div class="sim-panel"><canvas data-rows role="img" aria-label={l.alt} style="height:clamp(24rem,58vh,34rem)"></canvas></div>
+    <div class="sim-panel"><canvas data-past role="img" aria-label={l.historyAlt} style="height:9.5rem"></canvas></div>
+    <p class="sim-key mt-3" aria-hidden="true">
+      <span><svg width="12" height="12"><circle cx="6" cy="6" r="4.5" fill="var(--color-ink)" /></svg>{l.key.strong}</span>
+      <span><svg width="12" height="12"><circle cx="6" cy="6" r="4.5" fill="none" stroke="var(--color-ink)" stroke-width="1.2" /></svg>{l.key.weak}</span>
+      <span><svg width="6" height="14"><path d="M3 1v12" stroke="var(--color-accent-primary)" stroke-width="3" /></svg>{l.key.early}</span>
+      <span><svg width="6" height="14"><path d="M3 1v12" stroke="var(--color-info)" stroke-width="3" /></svg>{l.key.late}</span>
+    </p>
+  </Fragment>
+  <div slot="controls" data-ui data-decimal={t.perc.decimal} data-strings={JSON.stringify({ ...l.strings, run: l.run, pause: l.pause })}>
+    <p data-status role="status" class="sim-status"></p>
+    <div class="sim-buttons mt-4">
+      <button type="button" data-run class="btn-editorial btn-editorial--solid">{l.run}</button>
+      <button type="button" data-one class="btn-editorial">{l.one}</button>
+      <button type="button" data-skip class="btn-editorial">{l.skip}</button>
+      <button type="button" data-reset class="btn-editorial">{l.reset}</button>
+    </div>
+    <div class="mt-6 grid gap-3">
+      <SimSlider p="speed" label={l.speed} min={0.2} max={8} step={0.2} value={0.6} />
+      <SimSlider p="threshold" label={l.threshold} min={1} max={20} value={10} />
+      <SimSlider p="strong" label={l.strong} min={0} max={40} value={15} />
+      <SimSlider p="inputs" label={l.inputs} min={10} max={40} value={30} />
+      <SimSlider p="decay" label={l.decay} min={0.8} max={0.99} step={0.01} value={0.95} />
+      <SimSlider p="limit" label={l.limit} min={0.05} max={0.8} step={0.05} value={0.25} />
+      <SimSlider p="chance" label={l.chance} min={0.02} max={1} step={0.02} value={0.1} />
+    </div>
+  </div>
+  <Fragment slot="how">
+    {lang === 'is' ? (
+      <>
+        <p>Ein markfruma fær boð frá þrjátíu inntaksfrumum. Hver röð á myndinni er ein þeirra og punkturinn fremst sýnir hvort taugamótin eru sterk eða veik. Í hverjum virknifasa sendir hver inntaksfruma ein boð á slembnum tíma. Markfruman kviknar þegar nógu mörg sterk boð hafa borist.</p>
+        <p>Taugamótin vita aðeins eitt: komu boðin mín áður en markfruman kviknaði eða á eftir? Boð í tæka tíð ýta minni þeirra upp og boð sem koma of seint ýta því niður. Þegar minnið fer út fyrir strikalínurnar geta taugamótin skipt á milli þess að vera veik og sterk.</p>
+        <p>Af þessu leiðir jafnvægi. Ef sterku taugamótin eru of mörg kviknar markfruman snemma, flest boð koma of seint og taugamótin veikjast. Ef þau eru fá kviknar hún seint og taugamótin styrkjast. Þetta stöðvast þegar hún kviknar um miðjan fasann, en þá eru sterku taugamótin um tvöfalt fleiri en þröskuldurinn. Engin taugamót þurfa að vita hversu mörg hin eru.</p>
+      </>
+    ) : (
+      <>
+        <p>One target cell receives spikes from thirty input cells. Each row in the picture is one of them, and the dot in front shows whether its synapse is strong or weak. In every up phase each input spikes once, at a random moment. The target fires when enough strong spikes have arrived.</p>
+        <p>A synapse knows only one thing: did my spike come before the target fired, or after? A spike in time pushes its memory up, and one that comes too late pushes it down. When the memory passes a dashed line, the synapse may switch between weak and strong.</p>
+        <p>Balance follows from that. With too many strong synapses the target fires early, most spikes come too late, and synapses weaken. With few, it fires late and synapses strengthen. This comes to rest when the target fires halfway through the phase, which takes about twice as many strong synapses as the threshold. No synapse needs to know how many others there are.</p>
+      </>
+    )}
+  </Fragment>
+  <Fragment slot="try">
+    {lang === 'is' ? (
+      <ol>
+        <li><div>Ýttu á Hlaupa yfir 100 nokkrum sinnum. Fjöldi sterkra taugamóta leitar að strikalínunni og sveiflast svo í kringum hana.</div></li>
+        <li><div>Byrjaðu með 30 sterk taugamót í stað 15. Fjöldinn endar á sama stað.</div></li>
+        <li><div>Færðu þröskuldinn í 5 á meðan hermunin gengur. Fjöldinn fylgir á eftir, niður í um það bil 10.</div></li>
+        <li><div>Byrjaðu með færri sterk taugamót en þröskuldurinn segir til um. Markfruman kviknar aldrei, svo að ekkert taugamót lærir neitt. Reglan getur ekki vakið þögla frumu.</div></li>
+      </ol>
+    ) : (
+      <ol>
+        <li><div>Press Skip 100 a few times. The number of strong synapses heads for the dashed line and then wavers around it.</div></li>
+        <li><div>Start with 30 strong synapses instead of 15. The number ends up in the same place.</div></li>
+        <li><div>Move the threshold to 5 while the simulation runs. The number follows, down to about 10.</div></li>
+        <li><div>Start with fewer strong synapses than the threshold. The target never fires, so no synapse learns anything. The rule cannot wake a silent cell.</div></li>
+      </ol>
+    )}
+  </Fragment>
+</SimPage>
+<script>
+  import '~/lab/sim/homeostasis-ui';
+</script>

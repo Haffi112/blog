@@ -4,12 +4,13 @@ import BaseLayout from '~/components/BaseLayout.astro';
 import PageShell from '~/components/PageShell.astro';
 import SectionHeading from '~/components/SectionHeading.astro';
 import examples from '~/data/lab-examples.json';
-import { useTranslations, type Lang } from '~/i18n/utils';
+import { simulations } from '~/data/simulations';
+import { localizePath, useTranslations, type Lang } from '~/i18n/utils';
 import { downloadSize } from '~/lib/onnxruntime';
 
 /* The Lab, shared by /lab/ and /is/lab/: research you can try. It took over
-   from /simulations/, which redirects here; the simulations themselves are
-   standalone English pages in public/simulations/.
+   from /simulations/, which redirects here; the simulations themselves
+   have a page each, listed in src/data/simulations.ts.
 
    Everything about the language model except "your own sentence" is computed
    ahead of time (scripts/lab/make_examples.py), so the page itself is light;
@@ -20,7 +21,6 @@ interface Props {
 const { lang } = Astro.props;
 const t = useTranslations(lang);
 const l = t.lab;
-const simLang = lang === 'en' ? undefined : 'en';
 
 const { sizes, gaps, jobs } = examples;
 const bytes = downloadSize();
@@ -28,11 +28,7 @@ const size = Math.round(bytes / 1e6);
 const pct = (p: number) => (p < 0.01 ? '<1%' : `${Math.round(p * 100)}%`);
 
 const sections = (['gap', 'live', 'pronoun', 'maze', 'network', 'simulations'] as const).map((id) => ({ id, label: l.sections[id] }));
-const sims = [
-  { href: '/simulations/standard-percolation.html', label: l.sims.standard },
-  { href: '/simulations/dscaling.html', label: l.sims.dscaling },
-  { href: '/simulations/izhikevich_neuron.html', label: l.sims.izhikevich }
-];
+const sims = (Object.keys(simulations) as (keyof typeof simulations)[]).map((id) => ({ href: localizePath(simulations[id], lang), ...l.sims[id] }));
 const paper = 'https://arxiv.org/abs/2610.36230';
 const mazePaper = 'https://arxiv.org/abs/2507.20395';
 const mazeGame = 'https://hafst1.is/maze-navigation-game/';
@@ -264,15 +260,16 @@ const biasPaper = 'https://aclanthology.org/2024.lrec-main.671/';
       <SectionHeading title={l.sections.simulations} />
       <div class="mt-4 prose-body">
         {lang === 'is' ? (
-          <p>Sjálfstæðar gagnvirkar hermanir frá doktorsárunum. Flestar nota <a href="https://d3js.org/">d3.js</a> fyrir myndræna framsetningu. Þér er velkomið að nota þær í kennslu; kóðinn er í <a href="https://github.com/Haffi112/blog">GitHub-safninu</a>. Hermanirnar sjálfar eru á ensku.</p>
+          <p>Gagnvirkar hermanir frá doktorsárunum, endurgerðar árið 2026. Þér er velkomið að nota þær í kennslu; kóðinn er í <a href="https://github.com/Haffi112/blog">GitHub-safninu</a>.</p>
         ) : (
-          <p>Standalone interactive simulations from my PhD years. Most use <a href="https://d3js.org/">d3.js</a> for the visuals. Feel free to use them for educational purposes; the code lives in <a href="https://github.com/Haffi112/blog">the GitHub repo</a>.</p>
+          <p>Interactive simulations from my PhD years, rebuilt in 2026. Feel free to use them in teaching; the code is in <a href="https://github.com/Haffi112/blog">the GitHub repo</a>.</p>
         )}
       </div>
       <ul class="mt-4">
         {sims.map((s) => (
           <li class="py-4 border-t border-rule-soft first:border-t-0">
-            <a href={s.href} hreflang={simLang} class="link-plain font-display text-[1.3125rem] leading-[1.25] text-ink">{s.label} <span class="meta" aria-hidden="true">→</span></a>
+            <a href={s.href} class="link-plain font-display text-[1.3125rem] leading-[1.25] text-ink">{s.title} <span class="meta" aria-hidden="true">→</span></a>
+            <p class="mt-1 font-prose text-[1rem] leading-[1.5] text-ink-muted">{s.blurb}</p>
           </li>
         ))}
       </ul>

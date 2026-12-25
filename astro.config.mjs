@@ -54,8 +54,9 @@ export default defineConfig({
   // listing both is a route collision (a hard error in newer Astro).
   redirects: {
     '/blog': '/writing/',
-    // The simulations index became the last section of the Lab. The
-    // simulations themselves (public/simulations/*.html) have not moved.
+    // The simulations index became the last section of the Lab. The old
+    // address of each simulation (public/simulations/*.html) forwards to
+    // its page under /lab/.
     '/simulations': '/lab/#simulations',
     '/is/simulations': '/is/lab/#simulations'
   },

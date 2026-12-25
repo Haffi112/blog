@@ -24,7 +24,7 @@ export interface Network {
   papers: { id: string; title: string; year: number; people: number[] }[];
 }
 
-const plain = (s: string) =>
+export const plain = (s: string) =>
   s
     .toLowerCase()
     .replace(/ð/g, 'd')

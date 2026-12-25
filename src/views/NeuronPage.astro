@@ -1,0 +1,99 @@
+---
+import SimPage from '~/components/SimPage.astro';
+import SimSlider from '~/components/SimSlider.astro';
+import { localizePath, useTranslations, type Lang } from '~/i18n/utils';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const t = useTranslations(lang);
+const l = t.lab.sims.neuron;
+const paper = 'https://www.izhikevich.org/publications/spikes.htm';
+const lif = localizePath('/2016/05/15/lif-neuron/', lang);
+---
+<SimPage lang={lang} id="neuron">
+  <p slot="lede">{l.blurb}</p>
+  <Fragment slot="stage">
+    <div class="sim-panel"><canvas data-trace role="img" aria-label={l.alt} style="height:clamp(28rem,70vh,40rem)"></canvas></div>
+  </Fragment>
+  <div slot="controls" data-ui data-decimal={t.perc.decimal} data-strings={JSON.stringify({ ...l.strings, run: l.run, pause: l.pause })}>
+    <div class="sim-buttons">
+      <button type="button" data-ampa class="btn-editorial btn-editorial--solid">{l.ampa}</button>
+      <button type="button" data-gaba class="btn-editorial">{l.gaba}</button>
+      <button type="button" data-dc aria-pressed="false" class="btn-editorial">{l.dc}</button>
+    </div>
+    <p data-status class="mt-3 font-mono text-xs leading-[1.6] text-ink-muted" style="font-variant-numeric:tabular-nums"></p>
+    <fieldset class="mt-5">
+      <legend class="meta mb-2">{l.type}</legend>
+      <div class="sim-choice">
+        {Object.values(l.types).map((name, i) => <label><input type="radio" name="type" data-p="type" value={i} checked={i === 0} /><span>{name}</span></label>)}
+      </div>
+    </fieldset>
+    <div class="mt-5 grid gap-3">
+      <SimSlider p="wNmda" label={l.nmda} min={0} max={0.1} step={0.01} value={0} />
+      <SimSlider p="speed" label={l.speed} min={10} max={400} step={10} value={100} unit={l.speedUnit} />
+      <SimSlider p="window" label={l.window} min={100} max={2000} step={100} value={500} unit="ms" />
+    </div>
+    <div class="sim-buttons mt-4">
+      <button type="button" data-run class="btn-editorial">{l.pause}</button>
+      <button type="button" data-reset class="btn-editorial">{l.reset}</button>
+    </div>
+    <details class="mt-5">
+      <summary class="meta cursor-pointer">{t.lab.sims.settings}</summary>
+      <div class="mt-3 grid gap-3">
+        <SimSlider p="current" label={l.current} min={0} max={30} step={1} value={10} />
+        <SimSlider p="wAmpa" label={l.wAmpa} min={0} max={0.5} step={0.02} value={0.2} />
+        <SimSlider p="wGaba" label={l.wGaba} min={0} max={0.5} step={0.02} value={0.2} />
+        <SimSlider p="maxNmda" label={l.maxNmda} min={0} max={0.3} step={0.02} value={0.1} />
+        <SimSlider p="tauAmpa" label={l.tauAmpa} min={1} max={20} value={5} unit="ms" />
+        <SimSlider p="tauGaba" label={l.tauGaba} min={1} max={40} value={10} unit="ms" />
+        <SimSlider p="tauNmda" label={l.tauNmda} min={20} max={300} step={10} value={100} unit="ms" />
+      </div>
+    </details>
+  </div>
+  <Fragment slot="how">
+    {lang === 'is' ? (
+      <>
+        <p>Þetta er tilbrigði við <a href={paper}>líkan Eugene Izhikevich</a> frá 2003. Það hefur aðeins tvær breytur: spennu og hæga endurheimt sem heldur aftur af frumunni eftir hver boð. Með fjórum tölum er hægt að láta það hegða sér eins og margar ólíkar gerðir taugunga.</p>
+        <p>Örvandi og hamlandi boð opna göng sem lokast smám saman aftur. Í þessari útgáfu opnar hvert boð frumunnar sjálfrar líka NMDA-göng sem lokast miklu hægar. Þau örva frumuna áfram en endurheimtin togar á móti. Útkoman úr þeirri keppni ræður því hvort fruman þagnar eða heldur áfram af sjálfsdáðum.</p>
+        <p>Á myndinni hér fyrir neðan er spennan lárétt og endurheimtin lóðrétt. Spennan stendur í stað á heilu línunni og endurheimtin á strikalínunni. Fruman getur aðeins hvílst þar sem línurnar skerast.</p>
+      </>
+    ) : (
+      <>
+        <p>This is a variant of <a href={paper}>Eugene Izhikevich’s model</a> from 2003. It has only two variables: the voltage, and a slow recovery that holds the cell back after each spike. Four numbers are enough to make it behave like many different types of neuron.</p>
+        <p>Excitatory and inhibitory spikes open channels that gradually close again. In this version, every spike of the cell itself also opens NMDA channels, which close much more slowly. They keep exciting the cell while the recovery pulls the other way. Which of them wins decides whether the cell falls silent or keeps going by itself.</p>
+        <p>In the picture below the voltage runs across and the recovery runs up. The voltage stands still on the solid curve and the recovery on the dashed line. The cell can only rest where the two meet.</p>
+      </>
+    )}
+    <figure>
+      <figcaption class="meta" style="text-align:left;border:0;padding:0;margin:0 0 .5rem;max-width:none;font-style:normal">{l.phase}</figcaption>
+      <canvas data-phase role="img" aria-label={l.phaseAlt} style="height:19rem;display:block;width:100%"></canvas>
+      <p class="sim-key mt-2" aria-hidden="true">
+        <span><svg width="20" height="6"><path d="M0 3h20" stroke="var(--color-accent-primary)" stroke-width="2" /></svg>{l.strings.vStill}</span>
+        <span><svg width="20" height="6"><path d="M0 3h20" stroke="var(--color-ink-muted)" stroke-width="2" stroke-dasharray="5 3" /></svg>{l.strings.uStill}</span>
+      </p>
+    </figure>
+  </Fragment>
+  <Fragment slot="try">
+    {lang === 'is' ? (
+      <ol>
+        <li><div>Kveiktu á stöðuga straumnum og skiptu á milli frumugerða. Sami straumurinn gefur jöfn boð, hrinur eða þéttan takt.</div></li>
+        <li><div>Slökktu á straumnum, veldu {l.types.rz} og sendu ein örvandi boð. Fruman svarar og þagnar.</div></li>
+        <li><div>Settu NMDA á 0,05 og sendu aftur ein boð. Nú heldur fruman áfram af sjálfsdáðum.</div></li>
+        <li><div>Sendu hamlandi boð. Fruman hikar en byrjar svo aftur, því að NMDA-göngin eru opin lengur en hömlunin varir. Það þarf um 400 ms af samfelldri hömlun til að þagga niður í henni.</div></li>
+        <li><div>Endurtaktu þetta með reglulegri frumu. Þar vinnur endurheimtin og fruman þagnar strax, líka með NMDA.</div></li>
+      </ol>
+      <p class="mt-6">Einfaldara líkan er í færslunni minni um <a href={lif}><span lang="en">leaky integrate-and-fire</span>-taugunga</a> frá 2016.</p>
+    ) : (
+      <ol>
+        <li><div>Switch on the steady current and change between cell types. The same current gives even spikes, bursts or a rapid beat.</div></li>
+        <li><div>Switch the current off, choose {l.types.rz} and send one excitatory spike. The cell answers and falls silent.</div></li>
+        <li><div>Set NMDA to 0.05 and send one spike again. Now the cell keeps going by itself.</div></li>
+        <li><div>Send an inhibitory spike. The cell pauses and then starts again, because the NMDA channels stay open longer than the inhibition lasts. It takes about 400 ms of unbroken inhibition to silence it.</div></li>
+        <li><div>Do the same with the regular spiking cell. There the recovery wins and the cell falls silent at once, even with NMDA.</div></li>
+      </ol>
+      <p class="mt-6">For a simpler model, see my 2016 post on <a href={lif}>leaky integrate-and-fire neurons</a>.</p>
+    )}
+  </Fragment>
+</SimPage>
+<script>
+  import '~/lab/sim/neuron-ui';
+</script>

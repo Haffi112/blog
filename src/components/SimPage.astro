@@ -1,0 +1,80 @@
+---
+/**
+ * Frame for a simulation in the Lab: title and a short explanation, the
+ * drawing beside its controls, then how it works and what to try.
+ * Slots: `stage`, `controls`, `how`, `try`.
+ */
+import BaseLayout from './BaseLayout.astro';
+import SectionHeading from './SectionHeading.astro';
+import { localizePath, useTranslations, type Lang } from '~/i18n/utils';
+import { simulations } from '~/data/simulations';
+
+interface Props { lang: Lang; id: keyof typeof simulations }
+const { lang, id } = Astro.props;
+const t = useTranslations(lang);
+const l = t.lab.sims;
+const others = (Object.keys(simulations) as (keyof typeof simulations)[]).filter((k) => k !== id);
+---
+<BaseLayout title={l[id].title} description={l[id].blurb} lang={lang}>
+  <article data-sim={id} class="mx-auto max-w-page px-6 pb-12">
+    <header class="pt-10 md:pt-14 max-w-[65ch]">
+      <p class="meta"><a href={localizePath('/lab/#simulations', lang)} class="link-plain hover:text-ink">← {t.lab.title}</a></p>
+      <h1 class="mt-4 text-display-sm font-light text-ink break-words">{l[id].title}</h1>
+      <div class="mt-4 prose-body text-ink-muted"><slot name="lede" /></div>
+    </header>
+    <div class="sim-grid mt-8">
+      <div class="min-w-0"><slot name="stage" /></div>
+      <aside aria-label={l.controls} class="min-w-0"><slot name="controls" /></aside>
+    </div>
+    <noscript><p class="mt-6 prose-body">{l.noscript}</p></noscript>
+    <div class="mt-14 grid gap-x-16 gap-y-12 lg:grid-cols-2">
+      <section>
+        <SectionHeading title={l.how} />
+        <div class="mt-4 prose-body space-y-4"><slot name="how" /></div>
+      </section>
+      <section>
+        <SectionHeading title={l.tryThis} />
+        <div class="sim-try mt-4 prose-body"><slot name="try" /></div>
+      </section>
+    </div>
+    <nav aria-label={l.more} class="mt-16 border-t border-rule pt-5">
+      <p class="meta">{l.more}</p>
+      <ul class="mt-3 flex flex-col gap-3 sm:flex-row sm:gap-10">
+        {others.map((k) => (
+          <li><a href={localizePath(simulations[k], lang)} class="link-plain font-display text-[1.1875rem] text-ink">{l[k].title} <span class="meta" aria-hidden="true">→</span></a></li>
+        ))}
+      </ul>
+    </nav>
+  </article>
+</BaseLayout>
+
+<style>
+  .sim-grid { display: grid; gap: 1.5rem 2.5rem; }
+  @media (min-width: 1024px) { .sim-grid { grid-template-columns: minmax(0, 1fr) 17.5rem; } }
+  .sim-try :global(ol) { list-style: none; counter-reset: try; display: grid; gap: 1rem; }
+  .sim-try :global(li) { counter-increment: try; display: grid; grid-template-columns: 1.75rem minmax(0, 1fr); }
+  .sim-try :global(li)::before { content: counter(try); font-family: var(--font-mono); font-size: 0.8125rem; line-height: 1.75rem; color: var(--color-accent-primary); }
+  .sim-try :global(li > div) { min-width: 0; }
+</style>
+<style is:global>
+  /* Shared by the three simulations and set globally because their markup
+     sits in slots. */
+  [data-sim] canvas { display: block; width: 100%; }
+  .sim-panel { border: 1px solid var(--color-rule); }
+  .sim-panel + .sim-panel { border-top: 0; }
+  .sim-status { min-height: 3.2em; font-family: var(--font-prose); font-size: 1.0625rem; line-height: 1.5; color: var(--color-ink); }
+  .sim-buttons { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+  .sim-buttons .btn-editorial { cursor: pointer; padding: 0.6875rem 0.875rem; }
+  .sim-buttons .btn-editorial:disabled { opacity: 0.4; cursor: default; }
+  .btn-editorial[aria-pressed='true'] { background: var(--color-ink); border-color: var(--color-ink); color: var(--color-bg); }
+  .sim-key { display: flex; flex-wrap: wrap; gap: 0.375rem 1.25rem; font-family: var(--font-mono); font-size: 0.75rem; color: var(--color-ink-muted); }
+  .sim-key > * { display: inline-flex; align-items: center; gap: 0.5rem; }
+  .sim-key svg { flex: none; }
+  .sim-choice { display: flex; flex-wrap: wrap; }
+  .sim-choice label { position: relative; margin: 0 -1px -1px 0; cursor: pointer; }
+  .sim-choice input { position: absolute; inset: 0; opacity: 0; cursor: pointer; }
+  .sim-choice span { display: block; padding: 0.5625rem 0.75rem; border: 1px solid color-mix(in oklch, var(--color-ink) 28%, var(--color-bg)); font-family: var(--font-mono); font-size: 0.75rem; line-height: 1.2; }
+  .sim-choice input:checked + span { background: var(--color-ink); color: var(--color-bg); }
+  .sim-choice input:focus-visible + span { outline: 2px solid var(--color-accent-primary); outline-offset: 2px; position: relative; z-index: 1; }
+  html:not(.js) .sim-grid, html:not(.js) [data-sim] figure { display: none; }
+</style>

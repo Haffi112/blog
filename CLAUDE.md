@@ -65,6 +65,7 @@ Key invariants:
 | Mark publication as "selected" / set theme | `src/data/pub-overrides.yaml` (key is the BibTeX citekey) |
 | Add student / course / project / talk | One YAML in the matching `src/content/{students,teaching,projects,talks}/` (talks are listed at `/writing/#talks`) |
 | The Lab (`/lab/`: fill-the-gap game, language model in the browser, he/she chart, MazeEval game, co-author network, simulations) | `src/views/LabPage.astro`, strings in `lab.*` in `src/i18n/ui.ts`. Sentences and job titles are lists at the top of `scripts/lab/make_examples.py`; run it with `uv run` to regenerate `src/data/lab-examples.json`. See "The Lab's language model" |
+| Change or add a simulation | `src/data/simulations.ts`, `lab.sims` in `src/i18n/ui.ts`, and the view in `src/views/`; see "The Lab's language model" |
 | Change CV-only data (positions, education, awards, outreach roles) | `src/data/cv-static.yaml`, then `npm run cv`. The short CV must stay at 2 pages (the download label says so): check with `pdfinfo public/cv.pdf` |
 | How author lists are printed (site and CV) | `displayAuthors()` in `src/lib/format-authors.ts`: up to six authors in full, otherwise the first three, an ellipsis, your name and "et al." — also for consortium papers whose BibTeX ends in `and others` before reaching you |
 | Front page (masthead, lead story, stream, side column) | `src/views/HomePage.astro`. The lead is the newest blog post; the stream is news + posts (`getNews`), each labelled by `kind`; the side column has the portrait, bio and five selected publications. Masthead text and bio are `hero.*` in `src/i18n/ui.ts`; the band is `src/components/Masthead.astro` |
@@ -118,7 +119,13 @@ Every `.mdx` post inherits a few things automatically. Worth knowing before touc
 - **The exported model returns logits for one position per row.** Logits for every token would be about 10 MB per row for a long sentence. Keep the decoder's input three-dimensional (`scripts/lab/model.py`), or quantising stores the embedding table twice.
 - **MazeEval game** (`#maze`): `src/lab/maze.ts` makes the mazes (tested in `scripts/__tests__/lab-maze.test.ts`), `mazegame.ts` is the interface. The text follows the prompt in the paper's appendix, and the model results are Table 1. The daily maze is seeded by the UTC date; changing `makeMaze` or `dailySeed` changes today's maze for people who are mid-game.
 - **Co-author network** (`#network`): `src/lib/coauthors.ts` builds it from `publications.json` at build time (merging name spellings, and a layout with nothing random in it), `CoauthorNetwork.astro` draws it, `src/lab/cascade.ts` has the rules and `network.ts` the interface. Tested in `scripts/__tests__/coauthors.test.ts`. If a new paper makes someone appear twice, add the odd spelling to `ALIASES`; never loosen the initials rule, which keeps namesakes apart.
-- `/simulations/` redirects to the Lab's last section; the standalone pages in `public/simulations/` keep their addresses.
+- **Simulations** (`/lab/percolation/`, `/lab/homeostasis/`, `/lab/neuron/`, listed in `src/data/simulations.ts`): the models are pure and tested (`src/lab/sim/{percolation,homeostasis,neuron}.ts`, `scripts/__tests__/lab-sims.test.ts`), each with a `*-ui.ts` beside it; the page frame is `SimPage.astro`, the text is in `src/views/{Percolation,Homeostasis,Neuron}Page.astro`. The text states measured facts (strong synapses settle at twice the threshold; about 400 ms of unbroken inhibition silences the resonator), so measure again if you change a model or a default. The old files in `public/simulations/` only forward to these pages, and `/simulations/` redirects to the Lab.
+
+## Inside the network (`/network/`)
+
+- The whole site as a network in space: `src/lib/sitegraph.ts` builds nodes and edges from the content files (served as `/network.json` and `/is/network.json`), `src/lib/layout3d.ts` places them (nothing random), `src/lab/site/network.ts` draws them on a 2D canvas with its own perspective, and `src/lab/site/spread.ts` has the rules (tested). New content appears by itself. The build fails if an edge names a node that is gone, for example a renamed project or post.
+- A node lights up once two neighbours are lit. With today's edges a curious reader lights everything after about 20 nodes; adding ties between hubs makes it flood after two, so simulate before changing them.
+- `src/lab/sim/stage.ts` is the shared canvas frame for the simulations and this view: theme colours, sharp pixels, and it stops drawing when off screen.
 
 ## Things that have bitten people
 
