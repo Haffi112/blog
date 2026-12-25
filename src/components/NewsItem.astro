@@ -7,7 +7,8 @@ interface Props {
   date: Date;
   text: string;
   link?: string;
-  newest?: boolean;
+  /** The newest item on the front page: set large, across the whole row. */
+  lead?: boolean;
   /** What the item is about: a small mono label above the text. */
   kind?: NewsKind;
   lang?: Lang;
@@ -21,7 +22,7 @@ interface Props {
   images?: NewsImage[];
 }
 
-const { date, text, link, newest = false, kind, lang = 'en', textLang, hreflang, precision = 'month', images = [] } = Astro.props;
+const { date, text, link, lead = false, kind, lang = 'en', textLang, hreflang, precision = 'month', images = [] } = Astro.props;
 const t = useTranslations(lang);
 /* Papers carry the house rust; everything else stays in muted ink, so the
    feed does not turn into a colour chart. */
@@ -31,15 +32,24 @@ const formatted = precision === 'year' ? iso.slice(0, 4) : iso.slice(0, 7); // Y
 /* Each thumbnail opens a larger copy, so the full-size original never ships. */
 const full = await Promise.all(images.map((img) => getImage({ src: img.src, width: 1600 })));
 ---
-<li class="grid grid-cols-[4.5rem_1fr] gap-x-3 sm:gap-x-4 gap-y-2 py-[0.9375rem] border-t border-rule-soft last:border-b last:border-b-rule-soft">
-  <time datetime={precision === 'year' ? iso.slice(0, 4) : iso} class="meta pt-1 flex items-center gap-1.5">
-    {newest && (
+<li class:list={[
+  'grid gap-x-3 sm:gap-x-4 border-t border-rule-soft last:border-b last:border-b-rule-soft',
+  lead ? 'grid-cols-[auto_1fr] gap-y-3 pt-5 pb-7' : 'grid-cols-[4.5rem_1fr] gap-y-2 py-[0.9375rem]'
+]}>
+  <time datetime={precision === 'year' ? iso.slice(0, 4) : iso} class:list={['meta flex items-center gap-1.5', !lead && 'pt-1']}>
+    {lead && (
       <span class="inline-block w-1.5 h-1.5 rounded-full bg-accent-energy" aria-hidden="true" />
     )}
     {formatted}
   </time>
-  <p class="font-prose text-[1.0625rem] leading-[1.45] text-ink">
-    {kind && (
+  {lead && <span class:list={['self-center font-mono text-[0.6875rem] uppercase tracking-[0.1em] leading-none', kindTone]}>{kind && t.news.kinds[kind]}</span>}
+  <p class:list={[
+    'text-ink',
+    lead
+      ? 'col-span-2 font-display font-light text-[clamp(1.5rem,1.2rem+1.3vw,2.125rem)] leading-[1.18] tracking-[-0.012em] text-pretty'
+      : 'font-prose text-[1.0625rem] leading-[1.45]'
+  ]}>
+    {kind && !lead && (
       <span class:list={['block mb-1 font-mono text-[0.6875rem] uppercase tracking-[0.1em] leading-none', kindTone]}>{t.news.kinds[kind]}</span>
     )}
     {/* The whole sentence is the link, but it reads as prose: no
@@ -51,7 +61,7 @@ const full = await Promise.all(images.map((img) => getImage({ src: img.src, widt
     )}
   </p>
   {images.length > 0 && (
-    <ul class="col-start-2 mt-1 grid grid-cols-2 gap-2 max-w-[17rem] list-none">
+    <ul class:list={[lead ? 'col-span-2' : 'col-start-2', 'mt-1 grid grid-cols-2 gap-2 max-w-[17rem] list-none']}>
       {images.map((img, i) => (
         <li>
           <a href={full[i].src} class="link-plain group block">

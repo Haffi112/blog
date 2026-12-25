@@ -100,8 +100,6 @@ const en = {
     latest: 'Latest',
     selected: 'Selected publications',
     all: 'All',
-    leadKicker: 'Latest post',
-    read: 'Read the post',
     about: 'More about me'
   },
   news: {
@@ -614,8 +612,6 @@ const is: Dict = {
     latest: 'Nýjast',
     selected: 'Valdar greinar',
     all: 'Allt',
-    leadKicker: 'Nýjasti pistillinn',
-    read: 'Lesa pistilinn',
     about: 'Meira um mig'
   },
   news: {

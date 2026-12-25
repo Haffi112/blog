@@ -9,34 +9,26 @@ import SeriesFeature from '~/components/SeriesFeature.astro';
 import ThemeTag from '~/components/ThemeTag.astro';
 import portrait from '~/assets/hafsteinn.png';
 import { getNews } from '~/lib/news';
-import { getPostsFor, postLang, postUrl, readingMinutes } from '~/lib/posts';
-import { formatDate, localizePath, useTranslations, type Lang } from '~/i18n/utils';
+import { localizePath, useTranslations, type Lang } from '~/i18n/utils';
 import pubsData from '~/data/publications.json';
 import type { Publication } from '~/data/publications.schema';
 
 /* Home page body, shared by src/pages/index.astro and src/pages/is/index.astro.
 
-   The page is a front page, not a profile: under the masthead a lead story
-   (the newest blog post) and a dated stream of everything else — papers,
-   talks, media, awards, each labelled by kind — with who-I-am and the
-   selected publications in a side column. The point is that something new
-   is usually at the top. */
+   The page is a front page, not a profile: under the masthead a dated
+   stream of papers, talks, media, awards and posts, each labelled by kind,
+   with who-I-am and the selected publications in a side column. The newest
+   item, whatever its kind, is set large as the headline, so something
+   current is always at the top. */
 interface Props {
   lang: Lang;
 }
 const { lang } = Astro.props;
 const t = useTranslations(lang);
 
-/* Lead: the newest post (its translation where there is one). */
-const lead = (await getPostsFor(lang))[0];
-const leadUrl = lead && postUrl(lead);
-const leadForeign = lead && postLang(lead) !== lang ? postLang(lead) : undefined;
-
-/* Stream: news and posts, newest first, without the post that leads. */
+/* News and posts together, newest first. The first one leads. */
 const STREAM_LENGTH = 9;
-const stream = (await getNews(lang, { withPosts: true }))
-  .filter((n) => n.link !== leadUrl)
-  .slice(0, STREAM_LENGTH);
+const stream = (await getNews(lang, { withPosts: true })).slice(0, STREAM_LENGTH);
 
 const pubs = pubsData as unknown as Publication[];
 const selected = pubs.filter((p) => p.selected).slice(0, 5);
@@ -51,49 +43,13 @@ const cvLang = lang === 'en' ? undefined : 'en';
   <JsonLdPerson slot="head" />
   <Masthead lang={lang} />
 
-  <!-- Front page. From lg it is two independent columns (main: lead and
-       stream; side: about and selected publications), so neither waits for
+  <!-- Front page. From lg it is two independent columns (main: the
+       stream; side: about, lab and selected publications), so neither waits for
        the other's height. On small screens the column wrappers dissolve
-       (display: contents) and the five blocks are ordered lead,
-       about, stream, lab, selected. -->
+       (display: contents) and the four blocks are ordered stream,
+       about, lab, selected. -->
   <div class="front max-w-page mx-auto px-6 pt-10 pb-14 md:pt-14" data-reveal>
     <div class="front-col">
-    {lead && (
-      <article class="front-lead">
-        <a href={leadUrl} hreflang={leadForeign} class="link-plain group block">
-          {/* Post images are often loud (a video thumbnail leads as I write
-              this); at this size one would shout over the paper page, so
-              it is toned down until the reader points at it. */}
-          {lead.data.hero && (
-            <Picture
-              src={lead.data.hero}
-              alt=""
-              widths={[480, 800, 1200, 1600]}
-              sizes="(min-width: 1024px) 760px, 100vw"
-              formats={['avif', 'webp']}
-              class="block w-full aspect-[16/9] object-cover border border-rule grayscale-[55%] group-hover:grayscale-0 group-focus-visible:grayscale-0 transition-[filter] duration-300"
-              loading="eager"
-              fetchpriority="high"
-            />
-          )}
-          <p class="meta mt-5 flex flex-wrap gap-x-3 gap-y-1">
-            <span class="uppercase tracking-[0.1em] text-accent-primary">{t.home.leadKicker}</span>
-            <time datetime={lead.data.date.toISOString().slice(0, 10)}>
-              {formatDate(lead.data.date, lang, { day: 'numeric', month: 'long', year: 'numeric' })}
-            </time>
-            <span>{t.writing.minRead(readingMinutes(lead))}</span>
-          </p>
-          <h2 lang={leadForeign} class="mt-2.5 text-[clamp(1.875rem,1.2rem+2.4vw,3rem)] font-light leading-[1.06] tracking-[-0.02em] text-ink text-balance group-hover:text-accent-primary transition-colors">
-            {lead.data.title}
-          </h2>
-          {lead.data.excerpt && (
-            <p lang={leadForeign} class="mt-4 prose-body max-w-[60ch] text-ink-muted text-pretty">{lead.data.excerpt}</p>
-          )}
-          <p class="mt-4 font-mono text-xs text-ink">{t.home.read} →</p>
-        </a>
-      </article>
-    )}
-
     <section class="front-stream">
       <SectionHeading
         title={t.home.latest}
@@ -102,7 +58,7 @@ const cvLang = lang === 'en' ? undefined : 'en';
         rule={false}
       />
       <ul class="mt-5 list-none">
-        {stream.map((n, i) => <NewsItem {...n} lang={lang} newest={i === 0} />)}
+        {stream.map((n, i) => <NewsItem {...n} lang={lang} lead={i === 0} />)}
       </ul>
     </section>
     </div>
@@ -171,11 +127,10 @@ const cvLang = lang === 'en' ? undefined : 'en';
     gap: 3rem;
   }
   .front-col { display: contents; }
-  .front-lead { order: 1; }
+  .front-stream { order: 1; }
   .front-about { order: 2; }
-  .front-stream { order: 3; }
-  .front-lab { order: 4; }
-  .front-selected { order: 5; }
+  .front-lab { order: 3; }
+  .front-selected { order: 4; }
 
   @media (min-width: 1024px) {
     .front {
