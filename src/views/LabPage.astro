@@ -41,19 +41,19 @@ const biasPaper = 'https://aclanthology.org/2024.lrec-main.671/';
       <SectionHeading title={l.sections.gap} />
       <div class="mt-4 prose-body">
         {lang === 'is' ? (
-          <p>Ég hef þjálfað íslensk mállíkön af ólíkum stærðum (<a href={paper} hreflang="en">greinin er hér</a>). Þau lærðu málið með því að giska á orð sem voru falin í texta. Hér reyna þrjú þeirra sig við sömu setningarnar: það minnsta er með {sizes[0]} milljónir stika og það stærsta {sizes[2]}. Giskaðu á undan þeim.</p>
+          <p>Ég hef þjálfað íslensk mállíkön af ólíkum stærðum (<a href={paper} hreflang="en">greinin er hér</a>). Þau lærðu málið með því að giska á orð sem voru falin í texta. Hér reyna þrjú þeirra sig við sömu setningarnar: það minnsta er með {sizes[0]} milljónir stika og það stærsta {sizes[2]}. Hvaða orð myndir þú setja í eyðuna?</p>
         ) : (
-          <p>I have trained Icelandic language models of different sizes (<a href={paper}>the paper is here</a>). They learned the language by guessing words that had been hidden from them. Here three of them try the same sentences: the smallest has {sizes[0]} million parameters, the largest {sizes[2]} million. If you read Icelandic, guess before they do.</p>
+          <p>I have trained Icelandic language models of different sizes (<a href={paper}>the paper is here</a>). They learned the language by guessing words that had been hidden from them. Here three of them try the same sentences: the smallest has {sizes[0]} million parameters, the largest {sizes[2]} million. If you read Icelandic, which word would you put in the gap?</p>
         )}
       </div>
 
-      <div data-game data-score={l.score} data-right={l.right} data-wrong={l.wrong}>
+      <div data-game data-same={l.same} data-other={l.other}>
         {gaps.map((g, i) => {
           const [before, after] = g.text.split(g.answer);
           return (
             <form
               class="gap-round py-6 border-t border-rule-soft first:border-t-0"
-              data-round={g.models.map((m) => m.rank).join(',')}
+              data-round
               data-answer={g.answer}
               data-open={i === 0 ? '' : undefined}
               autocomplete="off"
@@ -69,7 +69,7 @@ const biasPaper = 'https://aclanthology.org/2024.lrec-main.671/';
                     autocapitalize="off" spellcheck="false" maxlength="40"
                     class="min-w-0 w-44 px-3 py-2 bg-transparent border border-ink-faint font-prose text-[1.0625rem] text-ink placeholder:text-ink-faint"
                   />
-                  <button type="submit" class="btn-editorial cursor-pointer">{l.guess}</button>
+                  <button type="submit" class="btn-editorial cursor-pointer">{l.compare}</button>
                 </div>
               )}
               <div data-answers tabindex="-1" class="gap-answers mt-4 outline-none">
@@ -80,11 +80,17 @@ const biasPaper = 'https://aclanthology.org/2024.lrec-main.671/';
                       <p class="meta">{sizes[k]}M</p>
                       <ol class="mt-1.5">
                         {m.top.slice(0, 4).map(([word, p]) => (
-                          <li class="flex items-baseline justify-between gap-3 py-0.5">
+                          <li data-word={word} class="gap-word flex items-baseline justify-between gap-3 py-0.5">
                             <span lang="is" class:list={['font-prose text-[1.0625rem] min-w-0 break-words', word === g.answer ? 'text-accent-primary font-medium' : 'text-ink']}>{word}</span>
                             <span class="meta">{pct(p as number)}</span>
                           </li>
                         ))}
+                        {m.rank > 4 && (
+                          <li data-word={g.answer} class="gap-word flex items-baseline justify-between gap-3 mt-1 pt-1.5 border-t border-rule-soft">
+                            <span lang="is" class="font-prose text-[1.0625rem] min-w-0 break-words text-accent-primary font-medium">{g.answer}</span>
+                            <span class="meta">{l.rank(m.rank)}</span>
+                          </li>
+                        )}
                       </ol>
                     </div>
                   ))}
@@ -93,7 +99,6 @@ const biasPaper = 'https://aclanthology.org/2024.lrec-main.671/';
             </form>
           );
         })}
-        <p data-score hidden role="status" class="sticky bottom-3 z-10 w-fit px-3 py-2 bg-bg border border-rule font-mono text-xs text-ink"></p>
       </div>
       <p class="mt-4 font-prose text-[0.9375rem] leading-[1.55] text-ink-muted">{l.gapNote}</p>
     </section>
@@ -284,6 +289,9 @@ const biasPaper = 'https://aclanthology.org/2024.lrec-main.671/';
 </script>
 
 <style>
+  /* The reader's own word, where a model lists it too. */
+  .gap-word[data-yours] { background: color-mix(in oklch, var(--color-accent-primary) 12%, transparent); box-shadow: -0.5rem 0 0 color-mix(in oklch, var(--color-accent-primary) 12%, transparent); }
+
   /* Rounds are closed only when there is a script to open them: `.js` is set
      on <html> before first paint. */
   .gap-blank {

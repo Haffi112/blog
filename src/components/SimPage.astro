@@ -18,7 +18,7 @@ const others = (Object.keys(simulations) as (keyof typeof simulations)[]).filter
 <BaseLayout title={l[id].title} description={l[id].blurb} lang={lang}>
   <article data-sim={id} class="mx-auto max-w-page px-6 pb-12">
     <header class="pt-10 md:pt-14 max-w-[65ch]">
-      <p class="meta"><a href={localizePath('/lab/#simulations', lang)} class="link-plain hover:text-ink">← {t.lab.title}</a></p>
+      <p class="meta"><a href={localizePath('/lab/#simulations', lang)} class="link-plain hover:text-ink">← {t.lab.name}</a></p>
       <h1 class="mt-4 text-display-sm font-light text-ink break-words">{l[id].title}</h1>
       <div class="mt-4 prose-body text-ink-muted"><slot name="lede" /></div>
     </header>

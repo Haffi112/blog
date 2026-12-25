@@ -283,8 +283,10 @@ const en = {
   },
   lab: {
     title: 'Lab',
+    /* Short form for the footer, the front page and the way back. */
+    name: 'Lab',
     description:
-      "Try Hafsteinn Einarsson's research: guess hidden words against Icelandic language models, run one in your own browser, find your way through a maze the way they do, and play with simulations of percolation and neurons.",
+      "Try Hafsteinn Einarsson's research: compare your words with those of Icelandic language models, run one in your own browser, find your way through a maze the way they do, and play with simulations of percolation and neurons.",
     lede: 'Research you can try instead of reading about it.',
     sections: {
       gap: 'Fill the gap',
@@ -295,12 +297,12 @@ const en = {
       simulations: 'Simulations'
     },
     yourWord: 'Your word',
-    guess: 'Guess',
-    right: 'You got it.',
-    wrong: 'Not the word that was hidden.',
-    score: 'You {you} of {n} · 12M {m0} · 25M {m1} · 136M {m2}',
+    compare: 'Compare',
+    same: 'You chose “{you}”, the same word as in the original sentence.',
+    other: 'You chose “{you}”. The original sentence has “{original}”, but more than one word can fit.',
+    rank: (n: number) => `no. ${n}`,
     gapNote:
-      'I picked the sentences. The percentage is the probability the model gives the word, and only whole words are listed. A model scores when its first guess is the hidden word. Submit an empty guess to just see the answers.',
+      'I picked the sentences. The percentage is the probability the model gives the word, and only whole words are listed. When the word from the original sentence is not among a model’s first four, its place on the model’s list is shown below them. Leave the field empty to just see the answers.',
     live: {
       intro: (m: number) =>
         `The ${m}-million-parameter model is small enough to run in your browser. Give it a sentence in Icelandic and it shades each word by how much it surprises the model. Pick a word to see what the model expected instead, and pick one of those to put it in the sentence: change hann to hún and see what else shifts.`,
@@ -512,7 +514,7 @@ const en = {
     publications: (n: number) => `${n} papers. The ones I would show you first are its neighbours here; the rest hang on their themes and authors.`,
     coauthor: (n: number, since: number) => (n === 1 ? `We wrote one paper together, in ${since}.` : `We have written ${n} papers together, the first in ${since}.`),
     lab: {
-      gap: 'Guess the hidden word in Icelandic sentences before three language models do.',
+      gap: 'Fill the gaps in Icelandic sentences and see what three language models would have written.',
       live: 'An Icelandic language model that runs in your browser and marks the words it did not expect.',
       pronoun: 'Which pronoun does a language model expect after a job title?',
       maze: 'Find the way through a maze with only the text the language models got.',
@@ -788,9 +790,10 @@ const is: Dict = {
     fallbackLink: 'Sæktu stuttu ferilskrána hér.'
   },
   lab: {
-    title: 'Tilraunastofa',
+    title: 'Prófaðu tilraunir í vafranum',
+    name: 'Tilraunir',
     description:
-      'Prófaðu rannsóknir Hafsteins Einarssonar: giskaðu á falin orð á móti íslenskum mállíkönum, keyrðu líkan í eigin vafra, rataðu í völundarhúsi eins og þau og skoðaðu hermanir af percolation og taugungum.',
+      'Prófaðu rannsóknir Hafsteins Einarssonar: berðu orðin þín saman við orð íslenskra mállíkana, keyrðu líkan í eigin vafra, rataðu í völundarhúsi eins og þau og skoðaðu hermanir af percolation og taugungum.',
     lede: 'Rannsóknir sem þú getur prófað í stað þess að lesa um þær.',
     sections: {
       gap: 'Fylltu í eyðuna',
@@ -801,12 +804,12 @@ const is: Dict = {
       simulations: 'Hermanir'
     },
     yourWord: 'Þitt orð',
-    guess: 'Giska',
-    right: 'Rétt hjá þér.',
-    wrong: 'Þetta var ekki falda orðið.',
-    score: 'Þú {you} af {n} · 12M {m0} · 25M {m1} · 136M {m2}',
+    compare: 'Bera saman',
+    same: 'Þú valdir „{you}“, sama orð og er í upprunalegu setningunni.',
+    other: 'Þú valdir „{you}“. Í upprunalegu setningunni er „{original}“ en fleiri en eitt orð geta passað.',
+    rank: (n: number) => `nr. ${n}`,
     gapNote:
-      'Ég valdi setningarnar. Prósentan er líkurnar sem líkanið gefur orðinu og aðeins heil orð eru sýnd. Líkan fær stig þegar fyrsta ágiskun þess er falda orðið. Sendu inn autt svar ef þú vilt bara sjá svörin.',
+      'Ég valdi setningarnar. Prósentan er líkurnar sem líkanið gefur orðinu og aðeins heil orð eru sýnd. Ef orðið úr upprunalegu setningunni er ekki meðal fjögurra efstu hjá líkani stendur fyrir neðan hvar það er í röðinni. Skildu reitinn eftir auðan ef þú vilt bara sjá svörin.',
     live: {
       intro: (m: number) =>
         `Líkanið með ${m} milljónir stika er nógu lítið til að keyra í vafranum þínum. Gefðu því setningu og það litar hvert orð eftir því hve mikið það kemur líkaninu á óvart. Veldu orð til að sjá við hverju líkanið bjóst, og veldu svo eitthvert þeirra orða til að setja það í setninguna: breyttu hann í hún og sjáðu hvað annað breytist.`,
@@ -926,7 +929,7 @@ const is: Dict = {
         }
       },
       homeostasis: {
-        title: 'Staðbundin samvægismýkt',
+        title: 'Taugamót sem leita jafnvægis',
         blurb: 'Taugamót sem fylgja hvert sinni einföldu reglu sjá til þess að fruma kvikni hvorki of auðveldlega né of seint.',
         one: 'Einn virknifasi',
         run: 'Keyra',
@@ -1003,7 +1006,7 @@ const is: Dict = {
       }
     },
     teaser: 'Á Þorláksmessu borða margir ___. Eitt af mállíkönunum mínum veit hvað vantar. En þú?',
-    teaserLink: 'Prófa tilraunastofuna'
+    teaserLink: 'Prófa tilraunir í vafranum'
   },
   network: {
     title: 'Inni í netinu',
@@ -1015,13 +1018,13 @@ const is: Dict = {
     publications: (n: number) => `Fjöldi greina: ${n}. Þær sem ég myndi sýna þér fyrst eru nágrannar hér en hinar hanga á rannsóknarsviðum sínum og höfundum.`,
     coauthor: (n: number, since: number) => (n === 1 ? `Við skrifuðum eina grein saman, árið ${since}.` : `Sameiginlegar greinar okkar: ${n}. Sú fyrsta kom út árið ${since}.`),
     lab: {
-      gap: 'Giskaðu á falda orðið í íslenskum setningum á undan þremur mállíkönum.',
+      gap: 'Fylltu í eyður í íslenskum setningum og sjáðu hvað þrjú mállíkön hefðu skrifað.',
       live: 'Íslenskt mállíkan sem keyrir í vafranum þínum og merkir orðin sem það átti ekki von á.',
       pronoun: 'Hvaða fornafni býst mállíkan við á eftir starfsheiti?',
       maze: 'Rataðu í gegnum völundarhús með sama texta og mállíkönin fengu.',
       coauthors: 'Veldu manneskju og sjáðu hversu langt hugmynd berst meðal meðhöfunda minna.'
     },
-    kinds: { page: 'Síða', theme: 'Rannsóknarsvið', paper: 'Grein', person: 'Manneskja', project: 'Gagnasafn eða líkan', course: 'Námskeið', post: 'Pistill', talk: 'Erindi', lab: 'Tilraunastofa' },
+    kinds: { page: 'Síða', theme: 'Rannsóknarsvið', paper: 'Grein', person: 'Manneskja', project: 'Gagnasafn eða líkan', course: 'Námskeið', post: 'Pistill', talk: 'Erindi', lab: 'Tilraun' },
     alt: 'Net í þrívídd. Í spjaldinu við hliðina eru sömu nágrannar sem hnappar.',
     find: 'Leita',
     findHint: 'að manneskju, grein eða efni',

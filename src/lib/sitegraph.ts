@@ -69,7 +69,7 @@ export async function siteGraph(lang: Lang): Promise<SiteGraph> {
     ['teaching', t.nav.teaching, t.teaching.lede],
     ['group', t.nav.group, t.group.lede],
     ['writing', t.nav.writing, t.writing.lede],
-    ['lab', t.lab.title, t.lab.lede]
+    ['lab', t.lab.name, t.lab.lede]
   ] as const) {
     add({ id, kind: 'page', title, text, href: `/${id}/` });
     tie('me', id);
