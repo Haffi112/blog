@@ -6,7 +6,7 @@ export async function GET(context: { site: URL }) {
   const posts = await getPosts('is');
   return rss({
     title: 'Hafsteinn Einarsson',
-    description: 'Pistlar um það sem ég smíða með gervigreind, bootstrap percolation og reiknileg taugavísindi.',
+    description: 'Pistlar um það sem ég smíða með gervigreind, bootstrap percolation og reiknifræðileg taugavísindi.',
     // The channel links to the Icelandic home page; item links are
     // root-relative (/is/…), so they resolve the same against either base.
     site: new URL('/is/', context.site),

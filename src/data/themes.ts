@@ -89,7 +89,7 @@ export const themes: ThemeText[] = [
     code: 'comp-neuro',
     title: {
       en: 'Computational neuroscience',
-      is: 'Reiknileg taugavísindi'
+      is: 'Reiknifræðileg taugavísindi'
     },
     body: {
       en: 'PhD-era and ongoing work on emergent behaviour in models of cortical networks: fast Hebbian spike-latency normalisation, synfire-chain emergence under spike-timing-dependent plasticity, and high-capacity one-shot association learning.',
@@ -97,9 +97,9 @@ export const themes: ThemeText[] = [
     },
     heading: {
       en: 'Computational neuroscience',
-      is: 'Reiknileg taugavísindi'
+      is: 'Reiknifræðileg taugavísindi'
     },
-    tag: { en: 'Computational Neuroscience', is: 'Reiknileg taugavísindi' }
+    tag: { en: 'Computational Neuroscience', is: 'Reiknifræðileg taugavísindi' }
   },
   {
     code: 'discrete-math',
